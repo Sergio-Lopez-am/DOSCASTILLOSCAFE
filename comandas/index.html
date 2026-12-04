@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#9f1014">
+<meta name="robots" content="noindex">
+<title>Comandas · Dos Castillos</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--rojo:#9f1014;--rojo2:#7d0c10;--tinta:#1d1512;--gris:#6f6560;--linea:#e8e1db;--crema:#f7f1ea;--ok:#1f7a3d}
+[hidden]{display:none!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#fff;color:var(--tinta);font:16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+input{font:inherit}
+.v{display:none;min-height:100vh;padding-bottom:96px}.v.on{display:block}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--linea);padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;display:flex;align-items:center;gap:10px}
+header h1{font-size:19px;margin:0;font-weight:800;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header small{display:block;font-size:12px;color:var(--gris);font-weight:500}
+.ib{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:22px;flex:none}
+.ib:active{background:var(--crema)}
+.wrap{padding:14px}
+.big{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;background:var(--rojo);color:#fff;font-weight:800;font-size:17px;border-radius:14px;padding:15px}
+.big:active{background:var(--rojo2)}
+.big.sec{background:var(--crema);color:var(--tinta)}
+.big.ok{background:var(--ok)}
+.big:disabled{opacity:.4}
+/* cuentas */
+.cuentas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.cta{border:2px solid var(--linea);border-radius:16px;padding:12px;text-align:left;min-height:96px;display:flex;flex-direction:column}
+.cta:active{border-color:var(--rojo)}
+.cta b{font-size:18px;font-weight:800;line-height:1.15;word-break:break-word}
+.cta span{font-size:13px;color:var(--gris);margin-top:2px}
+.cta strong{margin-top:auto;font-size:18px;color:var(--rojo);padding-top:6px}
+.vacio{text-align:center;color:var(--gris);padding:36px 10px}
+.vacio b{display:block;color:var(--tinta);font-size:18px;margin-bottom:4px}
+.dia{display:flex;justify-content:space-between;align-items:center;background:var(--crema);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.dia small{color:var(--gris);font-size:13px}.dia b{font-size:20px}
+/* nav inferior */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--linea);display:flex;padding:6px 8px calc(env(safe-area-inset-bottom) + 6px)}
+.nav button{flex:1;padding:8px;border-radius:12px;font-weight:700;font-size:14px;color:var(--gris)}
+.nav button.on{color:var(--rojo);background:#fbeeee}
+/* cuenta */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;position:sticky;top:61px;background:#fff;z-index:4;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;padding:9px 14px;border-radius:999px;background:var(--crema);font-weight:700;font-size:14px}
+.tabs button.on{background:var(--tinta);color:#fff}
+.tabs .ped.on{background:var(--rojo)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px}
+.p{position:relative;border:2px solid var(--linea);border-radius:14px;padding:12px 10px 10px;text-align:left;min-height:78px;display:flex;flex-direction:column;user-select:none}
+.p:active{background:var(--crema)}
+.p.has{border-color:var(--rojo)}
+.p b{font-size:15px;font-weight:700;line-height:1.2;padding-right:30px}
+.p span{margin-top:auto;font-size:14px;color:var(--gris);padding-top:4px}
+.p .q{position:absolute;top:6px;right:6px;min-width:28px;height:28px;border-radius:999px;background:var(--rojo);color:#fff;font-weight:800;font-size:15px;display:grid;place-items:center;padding:0 6px}
+.p .m{position:absolute;bottom:6px;right:6px;width:34px;height:30px;border-radius:10px;background:var(--crema);font-weight:900;font-size:20px;display:grid;place-items:center;line-height:1}
+.sec-t{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);padding:12px 14px 6px}
+.lin{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--linea)}
+.lin .n{flex:1;min-width:0}
+.lin .n b{display:block;font-size:16px}
+.lin .n small{color:var(--gris);font-size:13px}
+.lin .n i{display:inline-block;font-style:normal;font-size:12px;background:#fbeeee;color:var(--rojo);border-radius:6px;padding:1px 6px;margin-top:2px}
+.step{display:flex;align-items:center;gap:2px}
+.step button{width:36px;height:36px;border-radius:10px;background:var(--crema);font-size:20px;font-weight:900}
+.step em{font-style:normal;min-width:26px;text-align:center;font-weight:800;font-size:17px}
+.lin .t{min-width:76px;text-align:right;font-weight:800}
+.nota-b{font-size:12px;color:var(--rojo);font-weight:700;padding:2px 0}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--linea);padding:10px 14px calc(env(safe-area-inset-bottom) + 10px);display:flex;gap:10px;align-items:center}
+.barra .tot{flex:1}.barra .tot small{display:block;color:var(--gris);font-size:12px}.barra .tot b{font-size:24px;font-weight:900}
+.barra .big{width:auto;padding:14px 22px}
+/* hojas */
+.velo{position:fixed;inset:0;background:rgba(20,12,10,.45);z-index:20;display:none;align-items:flex-end;justify-content:center}
+.velo.on{display:flex}
+.hoja{background:#fff;width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom) + 16px);max-height:92vh;overflow:auto}
+.hoja h2{margin:0 0 12px;font-size:20px;font-weight:800}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.chips button{padding:13px 4px;border-radius:12px;background:var(--crema);font-weight:700;font-size:15px}
+.chips button.on{background:var(--tinta);color:#fff}
+.chips.c3{grid-template-columns:repeat(3,1fr)}.chips.c2{grid-template-columns:1fr 1fr}
+.campo{display:block;margin-bottom:12px}
+.campo span{display:block;font-size:13px;font-weight:700;color:var(--gris);margin-bottom:4px}
+.campo input{width:100%;padding:13px;border:2px solid var(--linea);border-radius:12px;font-size:17px}
+.campo input:focus{outline:none;border-color:var(--rojo)}
+.fila{display:flex;justify-content:space-between;padding:7px 0;font-size:16px}
+.fila.g{font-size:22px;font-weight:900;border-top:2px solid var(--tinta);margin-top:6px;padding-top:10px}
+.fila.v{color:var(--ok);font-weight:800;font-size:20px}
+.row{display:flex;gap:8px;margin-top:10px}.row>*{flex:1}
+.sw{display:flex;align-items:center;justify-content:space-between;padding:12px;background:var(--crema);border-radius:12px;margin:8px 0;font-weight:700}
+.sw input{width:24px;height:24px;accent-color:var(--rojo)}
+.link{color:var(--rojo);font-weight:700;padding:10px;width:100%;text-align:center}
+/* resumen */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi{background:var(--crema);border-radius:14px;padding:12px}
+.kpi small{display:block;color:var(--gris);font-size:13px;font-weight:600}.kpi b{font-size:21px;font-weight:900}
+.kpi.w{grid-column:1/-1;background:var(--tinta);color:#fff}.kpi.w small{color:#d8cfc9}.kpi.w b{font-size:30px}
+h3{font-size:15px;font-weight:800;margin:20px 0 6px;text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:8px 4px;border-bottom:1px solid var(--linea);vertical-align:top}
+td.r{text-align:right;white-space:nowrap;font-weight:700}
+td small{color:var(--gris)}
+.mini{font-size:13px;font-weight:700;color:var(--rojo);padding:4px 6px}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);background:var(--tinta);color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:.18s;pointer-events:none;z-index:30;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.precio-lin{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--linea)}
+.precio-lin span{flex:1;font-size:15px}
+.precio-lin input{width:110px;padding:8px;border:2px solid var(--linea);border-radius:10px;text-align:right;font-size:16px}
+.nota{font-size:13px;color:var(--gris);margin-top:14px}
+</style>
+</head>
+<body>
+
+<!-- ======= CUENTAS ABIERTAS ======= -->
+<section class="v on" id="v-home">
+  <header><h1>Comandas<small id="h-sub">Dos Castillos Café</small></h1><button class="ib" id="b-ajustes" aria-label="Ajustes">⚙︎</button></header>
+  <div class="wrap">
+    <div class="dia"><div><small>Vendido hoy</small><br><b id="h-dia">$0</b></div><div style="text-align:right"><small>Por cobrar</small><br><b id="h-abierto">$0</b></div></div>
+    <button class="big" id="b-nueva">＋ Nueva cuenta</button>
+    <div class="cuentas" id="lista"></div>
+  </div>
+</section>
+
+<!-- ======= CUENTA ======= -->
+<section class="v" id="v-cuenta">
+  <header><button class="ib" id="b-atras" aria-label="Volver">‹</button><h1 id="c-nom">Mesa</h1><button class="ib" id="b-menu" aria-label="Opciones">⋯</button></header>
+  <div class="tabs" id="tabs"></div>
+  <div id="c-cuerpo"></div>
+</section>
+
+<!-- ======= RESUMEN DEL DÍA ======= -->
+<section class="v" id="v-dia">
+  <header><h1>Resumen del día<small id="r-fecha"></small></h1></header>
+  <div class="wrap" id="r-cuerpo"></div>
+</section>
+
+<div class="barra" id="barra" hidden><div class="tot"><small id="b-items">0 productos</small><b id="b-total">$0</b></div><button class="big" id="b-cobrar">Cobrar</button></div>
+<nav class="nav" id="nav"><button data-v="home" class="on">Cuentas</button><button data-v="dia">Resumen del día</button></nav>
+
+<div class="velo" id="velo"><div class="hoja" id="hoja"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== Carta (precios vigentes, dic 2026) ===== */
+const CARTA = [
+ ["espresso","cafes","Espresso",7100,0],["americano","cafes","Americano",8300,1],["macchiato","cafes","Macchiato",8600,0],["cappuccino","cafes","Cappuccino",10800,0],["latte","cafes","Café latte",10800,0],["mocaccino","cafes","Mocaccino",12900,0],["prensa-francesa","cafes","Prensa francesa",10200,1],["v60","cafes","V60",10200,1],["cold-brew","cafes","Cold brew",12200,0],["iced-latte","cafes","Iced latte",13600,0],["frappe","cafes","Frappé de café",16000,0],
+ ["red-velvet","tortas","Red Velvet",11000,0],["torta-chocolate","tortas","Torta de chocolate",10500,0],["waffle-pandebono","tortas","Waffle de pandebono",15900,0],["croissant","tortas","Croissant",7500,0],["galleta-ny","tortas","Galleta New York",9800,0],
+ ["martini-rosso","cocteles","Martini Rosso",38000,0],["martini-bianco","cocteles","Martini Bianco",38000,0],["martini-fiero","cocteles","Martini Fiero",40000,0],["carajillo","cocteles","Carajillo 43",45000,0],["cafe-irlandes","cocteles","Café irlandés",42000,0],["cold-brew-baileys","cocteles","Cold brew capuchino",40000,0],["coffee-tonic","cocteles","Coffee tonic",38000,0]
+].map(([id,cat,nombre,precio,int])=>({id,cat,nombre,precio,int:!!int}));
+const CATS = [["cafes","Cafés"],["tortas","Tortas"],["cocteles","Cócteles"],["otro","Otro"]];
+const METODOS = ["Efectivo","Tarjeta","Transferencia"];
+const LS = "dc-comandas-v1";
+
+/* ===== Estado ===== */
+const hoyISO = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+let S;
+try { S = JSON.parse(localStorage.getItem(LS)) } catch(e) {}
+if (!S || !S.cuentas) S = { mesero:"", precios:{}, extras:[], cuentas:[], ventas:[], anuladas:[], inicio:Date.now(), historial:[] };
+S.precios = S.precios||{}; S.extras = S.extras||[]; S.historial = S.historial||[]; S.anuladas = S.anuladas||[];
+const guardar = () => { try { localStorage.setItem(LS, JSON.stringify(S)) } catch(e) { alert("No se pudo guardar en el teléfono: " + e.message) } pintarBase(); };
+const productos = () => CARTA.map(p => ({...p, precio: S.precios[p.id] ?? p.precio})).concat(S.extras.map(e => ({...e, cat:"otro"})));
+const prod = id => productos().find(p => p.id === id);
+
+/* ===== Utilidades ===== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cop = n => "$" + Math.round(n||0).toLocaleString("es-CO");
+const hora = t => new Date(t).toLocaleTimeString("es-CO",{hour:"numeric",minute:"2-digit"});
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+const totalC = c => c.items.reduce((s,i) => s + i.precio*i.cant, 0);
+const unidades = c => c.items.reduce((s,i) => s + i.cant, 0);
+let tt; const toast = m => { const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("on"),1100); };
+const vibrar = () => { try { navigator.vibrate && navigator.vibrate(12) } catch(e){} };
+const numero = s => parseInt(String(s).replace(/\D/g,""),10) || 0;
+
+/* ===== Navegación ===== */
+let vista = "home", actual = null, tab = "cafes";
+function ir(v, id) {
+  vista = v; if (id !== undefined) actual = id;
+  document.querySelectorAll(".v").forEach(e => e.classList.toggle("on", e.id === "v-" + (v==="cuenta"?"cuenta":v)));
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  $("#nav").hidden = v === "cuenta"; $("#barra").hidden = v !== "cuenta";
+  window.scrollTo(0,0); pintar();
+}
+$("#nav").onclick = e => { const b=e.target.closest("button"); if (b) ir(b.dataset.v); };
+$("#b-atras").onclick = () => ir("home");
+const cuenta = () => S.cuentas.find(c => c.id === actual);
+
+function pintarBase() {
+  const dia = S.ventas.reduce((s,v)=>s+v.total,0), ab = S.cuentas.reduce((s,c)=>s+totalC(c),0);
+  $("#h-dia").textContent = cop(dia); $("#h-abierto").textContent = cop(ab);
+  $("#h-sub").textContent = (S.mesero ? S.mesero + " · " : "") + S.cuentas.length + (S.cuentas.length===1?" cuenta abierta":" cuentas abiertas");
+}
+function pintar() {
+  pintarBase();
+  if (vista === "home") pintarHome();
+  if (vista === "cuenta") pintarCuenta();
+  if (vista === "dia") pintarDia();
+}
+
+/* ===== Home ===== */
+function pintarHome() {
+  $("#lista").innerHTML = S.cuentas.length ? S.cuentas.map(c => `<button class="cta" data-id="${c.id}"><b>${esc(c.nombre)}</b><span>${unidades(c)} prod. · ${hora(c.abierta)}</span><strong>${cop(totalC(c))}</strong></button>`).join("")
+    : `<div class="vacio" style="grid-column:1/-1"><b>Sin cuentas abiertas</b>Toca “Nueva cuenta” para empezar a tomar un pedido.</div>`;
+}
+$("#lista").onclick = e => { const b=e.target.closest(".cta"); if (b) { tab = "cafes"; ir("cuenta", b.dataset.id); } };
+
+/* ===== Hojas (modales) ===== */
+function hoja(html, al) { $("#hoja").innerHTML = html; $("#velo").classList.add("on"); al && al($("#hoja")); }
+const cerrarHoja = () => $("#velo").classList.remove("on");
+$("#velo").onclick = e => { if (e.target.id === "velo") cerrarHoja(); };
+
+function nombreLibre(base) {
+  const usados = new Set(S.cuentas.map(c=>c.nombre)); if (!usados.has(base)) return base;
+  let i = 2; while (usados.has(base+" ("+i+")")) i++; return base+" ("+i+")";
+}
+function nuevaCuenta(nombre) {
+  const c = { id: uid(), nombre: nombreLibre(nombre), abierta: Date.now(), items: [] };
+  S.cuentas.push(c); guardar(); cerrarHoja(); tab = "cafes"; ir("cuenta", c.id);
+}
+$("#b-nueva").onclick = () => {
+  const ocup = new Set(S.cuentas.map(c=>c.nombre));
+  let m = ""; for (let i=1;i<=12;i++) m += `<button data-n="Mesa ${i}" ${ocup.has("Mesa "+i)?'class="on"':''}>Mesa ${i}</button>`;
+  hoja(`<h2>Nueva cuenta</h2><div class="chips">${m}</div><div class="chips c2"><button data-n="Barra">Barra</button><button data-n="Para llevar">Para llevar</button></div>
+    <label class="campo"><span>O escribe el nombre del cliente</span><input id="n-nom" placeholder="Ej.: Laura, camisa azul" autocomplete="off"></label>
+    <button class="big" id="n-ok">Abrir cuenta</button><p class="nota">Las mesas en negro ya tienen una cuenta abierta; si la tocas se abre una cuenta adicional para esa mesa (por cliente).</p>`, h => {
+    h.querySelectorAll("[data-n]").forEach(b => b.onclick = () => nuevaCuenta(b.dataset.n));
+    const ok = () => { const v = h.querySelector("#n-nom").value.trim(); if (v) nuevaCuenta(v); else h.querySelector("#n-nom").focus(); };
+    h.querySelector("#n-ok").onclick = ok; h.querySelector("#n-nom").onkeydown = e => { if (e.key==="Enter") ok(); };
+  });
+};
+
+/* ===== Cuenta ===== */
+function agregar(p, nota) {
+  const c = cuenta(); if (!c) return;
+  nota = nota || "";
+  const l = c.items.find(i => i.pid===p.id && (i.nota||"")===nota && i.precio===p.precio);
+  if (l) l.cant++; else c.items.push({ pid:p.id, nombre:p.nombre, precio:p.precio, cant:1, nota });
+  vibrar(); toast("+1 " + p.nombre + (nota ? " · " + nota : "")); guardar(); pintarCuenta();
+}
+function quitarUno(pid) {
+  const c = cuenta(); const ls = c.items.filter(i=>i.pid===pid); const l = ls[ls.length-1]; if (!l) return;
+  l.cant--; if (l.cant<=0) c.items.splice(c.items.indexOf(l),1); vibrar(); guardar(); pintarCuenta();
+}
+function pintarCuenta() {
+  const c = cuenta(); if (!c) { ir("home"); return; }
+  $("#c-nom").textContent = c.nombre;
+  const n = unidades(c), tot = totalC(c);
+  $("#tabs").innerHTML = CATS.map(([id,nom]) => `<button data-t="${id}" class="${tab===id?"on":""}">${nom}</button>`).join("") + `<button data-t="pedido" class="ped ${tab==="pedido"?"on":""}">Pedido (${n})</button>`;
+  const q = {}; c.items.forEach(i => q[i.pid] = (q[i.pid]||0) + i.cant);
+  let h = "";
+  if (tab === "pedido") {
+    h = c.items.length ? c.items.map((i,k) => `<div class="lin"><div class="n"><b>${esc(i.nombre)}</b><small>${cop(i.precio)} c/u</small>${i.nota?`<br><i>${esc(i.nota)}</i>`:""}<br><button class="nota-b" data-nota="${k}">${i.nota?"Cambiar nota":"+ Nota"}</button></div>
+      <div class="step"><button data-l="${k}" data-d="-1">−</button><em>${i.cant}</em><button data-l="${k}" data-d="1">+</button></div><div class="t">${cop(i.precio*i.cant)}</div></div>`).join("")
+      : `<div class="vacio"><b>Pedido vacío</b>Elige productos en Cafés, Tortas o Cócteles.</div>`;
+  } else if (tab === "otro") {
+    const ex = S.extras;
+    h = `<div class="grid" style="margin-bottom:12px">${ex.map(p => tile(p,q[p.id])).join("")}</div>
+      <div class="wrap"><h2 style="font-size:17px;margin:4px 0 10px">Producto fuera de carta</h2>
+      <label class="campo"><span>Nombre</span><input id="o-nom" placeholder="Ej.: Agua, adición de leche" autocomplete="off"></label>
+      <label class="campo"><span>Precio</span><input id="o-pre" inputmode="numeric" placeholder="$0"></label>
+      <label class="sw">Guardar en “Otro” para usarlo de nuevo <input type="checkbox" id="o-fijo"></label>
+      <button class="big" id="o-ok">Agregar a la cuenta</button></div>`;
+  } else {
+    h = `<div class="grid">${productos().filter(p=>p.cat===tab).map(p => tile(p,q[p.id])).join("")}</div>`;
+  }
+  $("#c-cuerpo").innerHTML = h + `<div style="height:20px"></div>`;
+  $("#b-items").textContent = n + (n===1?" producto":" productos");
+  $("#b-total").textContent = cop(tot);
+  $("#b-cobrar").disabled = !n;
+  if (tab === "otro") {
+    const pre = $("#o-pre"); pre.oninput = () => { const v = numero(pre.value); pre.value = v ? cop(v) : ""; };
+    $("#o-ok").onclick = () => {
+      const nom = $("#o-nom").value.trim(), pr = numero(pre.value);
+      if (!nom || !pr) { toast("Escribe nombre y precio"); return; }
+      const p = { id: "x-" + uid(), nombre: nom, precio: pr, int:false };
+      if ($("#o-fijo").checked) { S.extras.push({id:p.id,nombre:nom,precio:pr}); }
+      agregar(p);
+    };
+  }
+}
+function tile(p, q) {
+  return `<button class="p ${q?"has":""}" data-p="${p.id}"><b>${esc(p.nombre)}</b><span>${cop(p.precio)}</span>${q?`<i class="q">${q}</i><i class="m" data-menos="${p.id}">−</i>`:""}</button>`;
+}
+$("#tabs").onclick = e => { const b=e.target.closest("button"); if (b) { tab = b.dataset.t; pintarCuenta(); } };
+$("#c-cuerpo").onclick = e => {
+  const menos = e.target.closest("[data-menos]"); if (menos) { quitarUno(menos.dataset.menos); return; }
+  const t = e.target.closest("[data-p]");
+  if (t) { const p = prod(t.dataset.p); if (!p) return;
+    if (p.int) { hoja(`<h2>${esc(p.nombre)} · intensidad</h2><div class="chips c3"><button data-i="Suave">Suave</button><button data-i="Media">Media</button><button data-i="Intensa">Intensa</button></div><button class="link" data-i="">Sin especificar</button>`, h => h.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { cerrarHoja(); agregar(p, b.dataset.i); })); }
+    else agregar(p);
+    return; }
+  const s = e.target.closest("[data-l]");
+  if (s) { const c = cuenta(), l = c.items[+s.dataset.l]; l.cant += +s.dataset.d; if (l.cant<=0) c.items.splice(+s.dataset.l,1); vibrar(); guardar(); pintarCuenta(); return; }
+  const nb = e.target.closest("[data-nota]");
+  if (nb) { const c = cuenta(), l = c.items[+nb.dataset.nota];
+    hoja(`<h2>Nota para ${esc(l.nombre)}</h2><div class="chips c2"><button data-x="Sin azúcar">Sin azúcar</button><button data-x="Leche deslactosada">Deslactosada</button><button data-x="Para llevar">Para llevar</button><button data-x="Extra caliente">Extra caliente</button></div>
+      <label class="campo"><span>Nota</span><input id="nt" value="${esc(l.nota)}" autocomplete="off"></label><button class="big" id="nt-ok">Guardar nota</button>`, h => {
+      h.querySelectorAll("[data-x]").forEach(b => b.onclick = () => { const i=h.querySelector("#nt"); i.value = i.value ? i.value + ", " + b.dataset.x : b.dataset.x; });
+      h.querySelector("#nt-ok").onclick = () => { l.nota = h.querySelector("#nt").value.trim(); cerrarHoja(); guardar(); pintarCuenta(); };
+    }); }
+};
+
+/* ===== Menú de cuenta: renombrar, dividir, compartir, anular ===== */
+$("#b-menu").onclick = () => {
+  const c = cuenta();
+  hoja(`<h2>${esc(c.nombre)}</h2>
+    <button class="big sec" id="m-ren">Cambiar nombre</button><div style="height:8px"></div>
+    <button class="big sec" id="m-div" ${unidades(c)<2?"disabled":""}>Dividir cuenta (pagan por separado)</button><div style="height:8px"></div>
+    <button class="big sec" id="m-com" ${c.items.length?"":"disabled"}>Mostrar / compartir la cuenta</button><div style="height:8px"></div>
+    <button class="big" id="m-anu" style="background:#fff;color:var(--rojo);border:2px solid var(--rojo)">Anular cuenta</button>`, h => {
+    h.querySelector("#m-ren").onclick = () => hoja(`<h2>Cambiar nombre</h2><label class="campo"><span>Nombre</span><input id="rn" value="${esc(c.nombre)}"></label><button class="big" id="rn-ok">Guardar</button>`, h2 => {
+      h2.querySelector("#rn-ok").onclick = () => { const v = h2.querySelector("#rn").value.trim(); if (v) { c.nombre = v; guardar(); } cerrarHoja(); pintarCuenta(); }; });
+    h.querySelector("#m-div").onclick = () => dividir(c);
+    h.querySelector("#m-com").onclick = () => compartirCuenta(c);
+    h.querySelector("#m-anu").onclick = () => {
+      if (!confirm("¿Anular la cuenta de " + c.nombre + "? No se sumará a las ventas.")) return;
+      const motivo = c.items.length ? (prompt("Motivo de la anulación (opcional):") || "") : "";
+      if (c.items.length) S.anuladas.push({...c, cerrada:Date.now(), total:totalC(c), motivo, mesero:S.mesero});
+      S.cuentas = S.cuentas.filter(x => x !== c); guardar(); cerrarHoja(); ir("home"); toast("Cuenta anulada"); };
+  });
+};
+function dividir(c) {
+  const mov = c.items.map(() => 0);
+  const pint = h => {
+    h.querySelector("#dv-l").innerHTML = c.items.map((i,k) => `<div class="lin" style="padding:8px 0"><div class="n"><b>${esc(i.nombre)}</b><small>${i.cant} en la cuenta${i.nota?" · "+esc(i.nota):""}</small></div><div class="step"><button data-k="${k}" data-d="-1">−</button><em>${mov[k]}</em><button data-k="${k}" data-d="1">+</button></div></div>`).join("");
+    const t = c.items.reduce((s,i,k)=>s+i.precio*mov[k],0);
+    h.querySelector("#dv-ok").textContent = "Pasar a cuenta nueva · " + cop(t);
+    h.querySelector("#dv-ok").disabled = !t;
+  };
+  hoja(`<h2>Dividir cuenta</h2><p class="nota" style="margin-top:0">Elige lo que paga la otra persona. Se pasa a una cuenta nueva.</p><div id="dv-l"></div>
+    <label class="campo" style="margin-top:12px"><span>Nombre de la cuenta nueva</span><input id="dv-n" value="${esc(c.nombre)} · parte 2"></label><button class="big" id="dv-ok"></button>`, h => {
+    pint(h);
+    h.querySelector("#dv-l").onclick = e => { const b = e.target.closest("[data-k]"); if (!b) return; const k=+b.dataset.k; mov[k] = Math.max(0, Math.min(c.items[k].cant, mov[k] + +b.dataset.d)); pint(h); };
+    h.querySelector("#dv-ok").onclick = () => {
+      const n = { id: uid(), nombre: nombreLibre(h.querySelector("#dv-n").value.trim() || c.nombre + " · parte 2"), abierta: Date.now(), items: [] };
+      c.items.forEach((i,k) => { if (mov[k]) { n.items.push({...i, cant:mov[k]}); i.cant -= mov[k]; } });
+      c.items = c.items.filter(i => i.cant > 0);
+      S.cuentas.push(n);
+      if (!c.items.length) S.cuentas = S.cuentas.filter(x => x !== c);
+      guardar(); cerrarHoja(); tab = "pedido"; ir("cuenta", n.id); toast("Cuenta dividida");
+    };
+  });
+}
+function textoCuenta(c, extra) {
+  const l = c.items.map(i => `${i.cant} x ${i.nombre}${i.nota?" ("+i.nota+")":""}  ${cop(i.precio*i.cant)}`).join("\n");
+  return `DOS CASTILLOS CAFÉ\n${c.nombre} · ${new Date().toLocaleString("es-CO",{dateStyle:"short",timeStyle:"short"})}\n\n${l}\n\nTOTAL: ${cop(totalC(c))}${extra||""}\n\nDocumento informativo, no es factura.`;
+}
+function compartirCuenta(c) {
+  const t = textoCuenta(c);
+  hoja(`<h2>Cuenta · ${esc(c.nombre)}</h2><table>${c.items.map(i=>`<tr><td>${i.cant} × ${esc(i.nombre)}${i.nota?`<br><small>${esc(i.nota)}</small>`:""}</td><td class="r">${cop(i.precio*i.cant)}</td></tr>`).join("")}</table>
+    <div class="fila g"><span>Total</span><span>${cop(totalC(c))}</span></div><div class="row"><button class="big sec" id="cc-x">Cerrar</button><button class="big" id="cc-s">Compartir</button></div>`, h => {
+    h.querySelector("#cc-x").onclick = cerrarHoja;
+    h.querySelector("#cc-s").onclick = () => compartir(t);
+  });
+}
+async function compartir(t) {
+  try { if (navigator.share) { await navigator.share({ text: t }); return; } } catch(e) { if (e.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(t); toast("Copiado al portapapeles"); } catch(e) { location.href = "https://wa.me/?text=" + encodeURIComponent(t); }
+}
+
+/* ===== Cobro ===== */
+$("#b-cobrar").onclick = () => {
+  const c = cuenta(); if (!c || !c.items.length) return;
+  const sub = totalC(c);
+  let metodo = "Efectivo", prop = false, recibido = 0;
+  hoja(`<h2>Cobrar · ${esc(c.nombre)}</h2>
+    <div class="fila"><span>Consumo (${unidades(c)} prod.)</span><b>${cop(sub)}</b></div>
+    <label class="sw">Propina voluntaria 10% · ${cop(Math.round(sub*0.1/100)*100)}<input type="checkbox" id="k-prop"></label>
+    <div class="fila g"><span>Total a pagar</span><span id="k-tot"></span></div>
+    <h3 style="margin-top:14px">Forma de pago</h3><div class="chips c3" id="k-met">${METODOS.map(m=>`<button data-m="${m}">${m}</button>`).join("")}</div>
+    <div id="k-ef"><label class="campo"><span>Recibido en efectivo</span><input id="k-rec" inputmode="numeric" placeholder="$0"></label>
+      <div class="chips" id="k-rap"></div><div class="fila v" id="k-vu"></div></div>
+    <button class="big ok" id="k-ok">Cobrar y cerrar cuenta</button>`, h => {
+    const propina = () => prop ? Math.round(sub*0.1/100)*100 : 0;
+    const total = () => sub + propina();
+    const pint = () => {
+      h.querySelector("#k-tot").textContent = cop(total());
+      h.querySelectorAll("#k-met button").forEach(b => b.classList.toggle("on", b.dataset.m === metodo));
+      h.querySelector("#k-ef").hidden = metodo !== "Efectivo";
+      const t = total(), rap = [t, ...[10000,20000,50000,100000].map(b => Math.ceil(t/b)*b)].filter((v,i,a)=>a.indexOf(v)===i).slice(0,4);
+      h.querySelector("#k-rap").innerHTML = rap.map(v => `<button data-r="${v}">${v===t?"Exacto":cop(v)}</button>`).join("");
+      const vu = h.querySelector("#k-vu");
+      vu.textContent = recibido ? (recibido >= t ? "Vueltas: " + cop(recibido - t) : "Faltan " + cop(t - recibido)) : "";
+      vu.style.color = recibido && recibido < t ? "var(--rojo)" : "";
+    };
+    pint();
+    h.querySelector("#k-prop").onchange = e => { prop = e.target.checked; pint(); };
+    h.querySelector("#k-met").onclick = e => { const b = e.target.closest("button"); if (b) { metodo = b.dataset.m; pint(); } };
+    const rec = h.querySelector("#k-rec");
+    rec.oninput = () => { recibido = numero(rec.value); rec.value = recibido ? cop(recibido) : ""; pint(); };
+    h.querySelector("#k-rap").onclick = e => { const b = e.target.closest("button"); if (b) { recibido = +b.dataset.r; rec.value = cop(recibido); pint(); } };
+    h.querySelector("#k-ok").onclick = () => {
+      if (metodo === "Efectivo" && recibido && recibido < total()) { toast("El efectivo recibido no alcanza"); return; }
+      const v = { ...c, cerrada: Date.now(), subtotal: sub, propina: propina(), total: sub, metodo, recibido: metodo==="Efectivo" ? recibido : 0, mesero: S.mesero };
+      S.ventas.push(v); S.cuentas = S.cuentas.filter(x => x !== c); guardar(); cerrarHoja();
+      const vueltas = metodo==="Efectivo" && recibido ? recibido - total() : 0;
+      ir("home"); toast("Cobrado " + cop(total()) + (vueltas ? " · vueltas " + cop(vueltas) : ""));
+    };
+  });
+};
+
+/* ===== Resumen del día ===== */
+function resumen(ventas, anuladas) {
+  const r = { total:0, propinas:0, cuentas:ventas.length, unidades:0, met:{}, prods:{}, anuladas:(anuladas||[]).length, anuladoValor:(anuladas||[]).reduce((s,a)=>s+a.total,0) };
+  ventas.forEach(v => { r.total += v.total; r.propinas += v.propina||0; r.met[v.metodo] = r.met[v.metodo] || {n:0,v:0,p:0}; r.met[v.metodo].n++; r.met[v.metodo].v += v.total; r.met[v.metodo].p += v.propina||0;
+    v.items.forEach(i => { r.unidades += i.cant; const k = i.nombre; r.prods[k] = r.prods[k] || {c:0,v:0}; r.prods[k].c += i.cant; r.prods[k].v += i.cant*i.precio; }); });
+  return r;
+}
+function pintarDia() {
+  const desde = new Date(S.inicio);
+  $("#r-fecha").textContent = "Desde " + desde.toLocaleDateString("es-CO",{weekday:"long",day:"numeric",month:"long"}) + ", " + hora(S.inicio) + (S.mesero ? " · " + S.mesero : "");
+  const r = resumen(S.ventas, S.anuladas);
+  const prods = Object.entries(r.prods).sort((a,b)=>b[1].v-a[1].v);
+  const abiertas = S.cuentas.filter(c=>c.items.length);
+  $("#r-cuerpo").innerHTML = `
+    <div class="kpis"><div class="kpi w"><small>Ventas del día (sin propinas)</small><b>${cop(r.total)}</b></div>
+      <div class="kpi"><small>Cuentas cobradas</small><b>${r.cuentas}</b></div><div class="kpi"><small>Ticket promedio</small><b>${cop(r.cuentas? r.total/r.cuentas : 0)}</b></div>
+      <div class="kpi"><small>Propinas</small><b>${cop(r.propinas)}</b></div><div class="kpi"><small>Productos vendidos</small><b>${r.unidades}</b></div></div>
+    ${abiertas.length ? `<p class="nota" style="color:var(--rojo);font-weight:700">Hay ${abiertas.length} cuenta(s) abierta(s) por ${cop(abiertas.reduce((s,c)=>s+totalC(c),0))} que aún no suman.</p>` : ""}
+    <h3>Por forma de pago</h3><table>${METODOS.map(m => { const x = r.met[m] || {n:0,v:0,p:0}; return `<tr><td>${m}<br><small>${x.n} cuenta(s)${x.p?" · propina "+cop(x.p):""}</small></td><td class="r">${cop(x.v + x.p)}</td></tr>`; }).join("")}
+      <tr><td><b>Total recaudado</b><br><small>ventas + propinas</small></td><td class="r">${cop(r.total + r.propinas)}</td></tr></table>
+    <h3>Productos vendidos</h3>${prods.length ? `<table>${prods.map(([n,x]) => `<tr><td>${x.c} × ${esc(n)}</td><td class="r">${cop(x.v)}</td></tr>`).join("")}</table>` : `<p class="nota">Aún no hay ventas.</p>`}
+    <h3>Cuentas cobradas</h3>${S.ventas.length ? `<table>${S.ventas.slice().reverse().map(v => `<tr><td>${hora(v.cerrada)} · <b>${esc(v.nombre)}</b><br><small>${v.metodo} · ${unidades(v)} prod.${v.propina?" · propina "+cop(v.propina):""}</small><br><button class="mini" data-reab="${v.id}">Reabrir</button></td><td class="r">${cop(v.total)}</td></tr>`).join("")}</table>` : `<p class="nota">Ninguna todavía.</p>`}
+    ${S.anuladas.length ? `<h3>Anuladas</h3><table>${S.anuladas.map(a => `<tr><td>${hora(a.cerrada)} · ${esc(a.nombre)}<br><small>${esc(a.motivo||"Sin motivo")}</small></td><td class="r" style="text-decoration:line-through;color:var(--gris)">${cop(a.total)}</td></tr>`).join("")}</table>` : ""}
+    <div style="height:18px"></div>
+    <button class="big sec" id="r-wa">Compartir resumen (WhatsApp)</button><div style="height:8px"></div>
+    <button class="big sec" id="r-csv">Descargar detalle (Excel / CSV)</button><div style="height:8px"></div>
+    <button class="big" id="r-cierre">Cerrar el día</button>
+    <p class="nota">Los datos se guardan solo en este teléfono. Al cerrar el día se descarga el detalle y el resumen queda en el historial; el contador vuelve a cero.</p>
+    ${S.historial.length ? `<h3>Días anteriores</h3><table>${S.historial.slice().reverse().map((d,k) => `<tr><td>${esc(d.etiqueta)}<br><small>${d.r.cuentas} cuentas · propinas ${cop(d.r.propinas)}</small><br><button class="mini" data-hcsv="${S.historial.length-1-k}">Descargar</button></td><td class="r">${cop(d.r.total)}</td></tr>`).join("")}</table>` : ""}`;
+  $("#r-wa").onclick = () => compartir(textoResumen(S.ventas, S.anuladas, etiquetaDia()));
+  $("#r-csv").onclick = () => descargarCSV(S.ventas, S.anuladas, etiquetaDia());
+  $("#r-cierre").onclick = cerrarDia;
+}
+$("#r-cuerpo").onclick = e => {
+  const b = e.target.closest("[data-reab]");
+  if (b) { const v = S.ventas.find(x => x.id === b.dataset.reab); if (!v || !confirm("¿Reabrir la cuenta de " + v.nombre + "? Se resta de las ventas.")) return;
+    S.ventas = S.ventas.filter(x => x !== v); S.cuentas.push({ id:v.id, nombre:nombreLibre(v.nombre), abierta:v.abierta, items:v.items }); guardar(); tab="pedido"; ir("cuenta", v.id); return; }
+  const h = e.target.closest("[data-hcsv]");
+  if (h) { const d = S.historial[+h.dataset.hcsv]; descargarCSV(d.ventas, d.anuladas, d.etiqueta); }
+};
+const etiquetaDia = () => { const d = new Date(S.inicio); return d.toLocaleDateString("es-CO",{day:"2-digit",month:"2-digit",year:"numeric"}) + (S.mesero ? " · " + S.mesero : ""); };
+function textoResumen(ventas, anuladas, etiqueta) {
+  const r = resumen(ventas, anuladas);
+  const met = METODOS.map(m => { const x = r.met[m]; return x ? `• ${m}: ${cop(x.v + x.p)} (${x.n})` : ""; }).filter(Boolean).join("\n");
+  const pr = Object.entries(r.prods).sort((a,b)=>b[1].c-a[1].c).map(([n,x]) => `• ${x.c} ${n}: ${cop(x.v)}`).join("\n");
+  return `☕ CIERRE DOS CASTILLOS · ${etiqueta}\n\nVentas: ${cop(r.total)}\nPropinas: ${cop(r.propinas)}\nTotal recaudado: ${cop(r.total + r.propinas)}\nCuentas: ${r.cuentas} · Ticket promedio: ${cop(r.cuentas ? r.total/r.cuentas : 0)}\n\nPor forma de pago:\n${met || "• Sin ventas"}\n\nProductos:\n${pr || "• Sin ventas"}${r.anuladas ? `\n\nAnuladas: ${r.anuladas} (${cop(r.anuladoValor)})` : ""}`;
+}
+function descargarCSV(ventas, anuladas, etiqueta) {
+  const q = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
+  const f = t => new Date(t).toLocaleString("es-CO",{dateStyle:"short",timeStyle:"short"});
+  const filas = [["Estado","Cuenta","Abierta","Cerrada","Mesero","Forma de pago","Producto","Nota","Cantidad","Precio unitario","Subtotal línea","Propina cuenta","Total cuenta"]];
+  ventas.forEach(v => v.items.forEach((i,k) => filas.push(["Cobrada",v.nombre,f(v.abierta),f(v.cerrada),v.mesero||"",v.metodo,i.nombre,i.nota||"",i.cant,i.precio,i.cant*i.precio,k?"":v.propina||0,k?"":v.total])));
+  (anuladas||[]).forEach(v => v.items.forEach((i,k) => filas.push(["Anulada: " + (v.motivo||""),v.nombre,f(v.abierta),f(v.cerrada),v.mesero||"","",i.nombre,i.nota||"",i.cant,i.precio,i.cant*i.precio,"",k?"":v.total])));
+  const csv = "﻿" + filas.map(r => r.map(q).join(";")).join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8"}));
+  a.download = "Ventas_Dos_Castillos_" + etiqueta.replace(/[^\w]+/g,"-").replace(/-+$/,"") + ".csv"; document.body.appendChild(a); a.click(); a.remove();
+}
+function cerrarDia() {
+  if (S.cuentas.some(c => c.items.length)) { alert("Primero cobra o anula las cuentas abiertas."); return; }
+  if (!S.ventas.length && !S.anuladas.length) { toast("No hay ventas para cerrar"); return; }
+  if (!confirm("¿Cerrar el día? Se descarga el detalle, el resumen queda en el historial y el contador vuelve a $0.")) return;
+  const et = etiquetaDia();
+  descargarCSV(S.ventas, S.anuladas, et);
+  S.historial.push({ etiqueta: et, inicio: S.inicio, fin: Date.now(), r: resumen(S.ventas, S.anuladas), ventas: S.ventas, anuladas: S.anuladas });
+  if (S.historial.length > 60) S.historial.shift();
+  S.ventas = []; S.anuladas = []; S.cuentas = []; S.inicio = Date.now(); guardar(); pintar(); toast("Día cerrado");
+}
+
+/* ===== Ajustes: mesero y precios ===== */
+$("#b-ajustes").onclick = () => {
+  hoja(`<h2>Ajustes</h2><label class="campo"><span>Nombre del mesero en este teléfono</span><input id="a-mes" value="${esc(S.mesero)}" placeholder="Ej.: Sergio" autocomplete="off"></label>
+    <h3>Precios</h3><p class="nota" style="margin-top:0">Cambia un precio si es necesario. Aplica a lo que se agregue desde ahora.</p>
+    ${productos().map(p => `<div class="precio-lin"><span>${esc(p.nombre)}${p.cat==="otro"?` <button class="mini" data-del="${p.id}">Quitar</button>`:""}</span><input inputmode="numeric" data-pr="${p.id}" value="${cop(p.precio)}"></div>`).join("")}
+    <div style="height:12px"></div><button class="big" id="a-ok">Guardar</button><button class="link" id="a-rest">Restaurar precios de la carta</button>`, h => {
+    h.querySelectorAll("[data-pr]").forEach(i => i.oninput = () => { const v = numero(i.value); i.value = v ? cop(v) : ""; });
+    h.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { S.extras = S.extras.filter(x => x.id !== b.dataset.del); b.closest(".precio-lin").remove(); });
+    h.querySelector("#a-ok").onclick = () => {
+      S.mesero = h.querySelector("#a-mes").value.trim();
+      h.querySelectorAll("[data-pr]").forEach(i => { const v = numero(i.value), id = i.dataset.pr; if (!v) return;
+        const ex = S.extras.find(x => x.id === id); if (ex) ex.precio = v;
+        else { const base = CARTA.find(c => c.id === id); if (base && v !== base.precio) S.precios[id] = v; else delete S.precios[id]; } });
+      guardar(); cerrarHoja(); pintar(); toast("Guardado"); };
+    h.querySelector("#a-rest").onclick = () => { if (confirm("¿Volver a los precios de la carta?")) { S.precios = {}; guardar(); cerrarHoja(); toast("Precios restaurados"); } };
+  });
+};
+
+/* ===== Arranque ===== */
+pintar();
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
