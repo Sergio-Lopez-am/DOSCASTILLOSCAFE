@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="img/logo.png">
+<meta property="og:title" content="Carta Dos Castillos">
+<meta property="og:description" content="Café de origen Dos Castillos · Cafés, tortas y cócteles de café">
+<meta property="og:image" content="img/cafes-portada.jpg">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+<title>Carta Dos Castillos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#1e140e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@700;800&family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+/* Concepto: carta de autor. Portada oscura con líneas doradas del logo, segmentos como "tarjetas con bisel rojo",
+   grilla de 2 columnas con ilustración/foto y nombre en ExtraBold. Una sola apariencia de marca (no cambia con modo oscuro). */
+:root{
+  --ink:#1e140e; --ink-2:#2b1d15; --paper:#ffffff; --cream:#f6efe6; --cream-2:#efe3d4;
+  --red:#9f1014; --red-deep:#6e0a0d; --gold:#c9a24a; --muted:#6d5f55; --line:#eadccc;
+  --ok:#2f7a4a; --warn:#b26b00;
+  --f-display:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-text:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r-lg:26px; --r-md:18px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--paper);color:var(--ink)}
+body{font-family:var(--f-text);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);font-weight:800;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.28em;text-transform:uppercase}
+.price{font-family:var(--f-text);font-weight:700;font-variant-numeric:tabular-nums}
+.lineas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.view{display:none}
+.view.on{display:block;animation:entra .28s ease both}
+@keyframes entra{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view.on,.sheet,.toast{animation:none!important;transition:none!important}}
+
+/* ---------- portada ---------- */
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:34px;border-bottom:6px solid var(--red)}
+.hero .lineas{height:100%;opacity:.9}
+.hero-in{position:relative;display:grid;justify-items:center;text-align:center;gap:14px}
+.hero img.logo{width:124px;height:124px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}
+.hero .eyebrow{color:var(--gold)}
+.hero h1{font-size:clamp(34px,10vw,48px);line-height:1.02}
+.hero p{margin:0;color:#e9dccd;max-width:30ch;font-size:15px}
+.modo-pill{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;border-radius:99px;padding:6px 14px;font-size:12.5px;font-weight:600}
+.segs{display:grid;gap:14px;padding-block:22px 8px}
+.seg{position:relative;display:grid;grid-template-columns:1fr 42%;align-items:end;min-height:176px;border-radius:var(--r-lg);overflow:hidden;text-align:left;box-shadow:inset 0 -7px 0 var(--red),0 10px 24px -14px rgba(30,20,14,.45)}
+.seg .txt{padding:20px 6px 26px 20px;display:grid;gap:6px;position:relative;z-index:1;align-self:center}
+.seg .cuenta{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.seg h2{font-size:clamp(30px,8.6vw,40px);line-height:.98}
+.seg .subs{font-size:13px;color:var(--muted)}
+.seg .ir{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-weight:600;font-size:13.5px}
+.seg .ir span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:15px}
+.seg .media{height:100%;min-height:176px;position:relative;align-self:stretch}
+.seg .arco{position:absolute;left:0;right:12px;top:16px;bottom:18px;border-radius:999px 999px 18px 18px;overflow:hidden;background:#0002}
+.seg .arco img{width:100%;height:100%;object-fit:cover}
+.seg .arco svg{width:100%;height:100%}
+.seg.oscuro{color:#fff}
+.seg.oscuro .subs{color:#d9c8b6}.seg.oscuro .cuenta{color:var(--gold)}
+.seg.oscuro .ir span{background:var(--gold);color:var(--ink)}
+.seg.oscuro .arco{background:#ffffff12}
+.franja{margin-block:10px 4px;border-radius:var(--r-md);background:var(--cream);padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.franja b{font-family:var(--f-display);font-weight:800;font-size:16px;display:block}
+.franja span{font-size:13px;color:var(--muted)}
+.pie{display:grid;justify-items:center;gap:6px;text-align:center;padding-block:26px 36px;color:var(--muted);font-size:13px}
+.pie img{width:64px;height:64px}
+.pie b{color:var(--ink)}
+
+/* ---------- categoría ---------- */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--paper)}
+.top-row{display:flex;align-items:center;gap:12px;padding-block:10px}
+.btn-c{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--cream);flex:none;font-size:20px}
+.top h1{font-size:22px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top img{width:38px;height:38px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 14px;border-radius:99px;background:var(--cream);font-weight:600;font-size:13.5px;white-space:nowrap}
+.chip.on{background:var(--ink);color:#fff}
+.cat-intro{padding-block:20px 4px;display:grid;gap:4px}
+.cat-intro .eyebrow{color:var(--red)}
+.cat-intro h2{font-size:clamp(36px,11vw,52px);line-height:1}
+.cat-intro p{margin:0;color:var(--muted)}
+.seccion{padding-top:22px;scroll-margin-top:120px}
+.seccion h3{font-size:24px;color:var(--red);display:flex;align-items:baseline;gap:10px;padding-bottom:10px;margin-bottom:14px;border-bottom:2px solid var(--line)}
+.seccion h3 small{font-family:var(--f-text);font-weight:500;font-size:13px;color:var(--muted);letter-spacing:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+.card{display:grid;gap:8px;text-align:left;align-content:start;min-width:0}
+.tile{position:relative;aspect-ratio:1/1;max-width:100%;border-radius:var(--r-md);overflow:hidden;box-shadow:inset 0 -5px 0 var(--red)}
+.tile svg:not(.lineas){position:absolute;inset:4% 4% 6%;width:92%;height:90%}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:8px;top:8px;background:#fff;color:var(--ink);font-size:11px;font-weight:700;padding:4px 9px;border-radius:99px;letter-spacing:.02em;z-index:2}
+.tag.negro{background:var(--ink);color:#fff}
+.tag.mas18{background:var(--red);color:#fff}
+.tag.nuevo{background:var(--gold);color:var(--ink)}
+.card h4{font-family:var(--f-display);font-weight:800;font-size:17px;line-height:1.12;margin:0;letter-spacing:-.01em}
+.card .d{font-size:12.5px;color:var(--muted);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .price{font-size:16px}
+.agotado .tile::after{content:"Agotado";position:absolute;inset:0;display:grid;place-items:center;background:rgba(30,20,14,.62);color:#fff;font-family:var(--f-display);font-weight:800;font-size:18px;letter-spacing:.04em;z-index:3}
+.nota-legal{font-size:12.5px;color:var(--muted);padding-top:18px}
+
+/* ---------- detalle ---------- */
+.det-media{position:relative;margin-top:12px;border-radius:28px;overflow:hidden;aspect-ratio:1/0.92;max-width:100%;box-shadow:inset 0 -7px 0 var(--red)}
+.det-media svg:not(.lineas){position:absolute;inset:6% 10% 8%;width:80%;height:86%}
+.det-media img{width:100%;height:100%;object-fit:cover}
+.det-media .btn-c{position:absolute;top:14px;left:14px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:3}
+.det-media .ref{position:absolute;right:12px;bottom:16px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:4px 9px;border-radius:99px;z-index:2}
+.det-media .tag{left:auto;right:14px;top:20px;font-size:12px}
+.det-body{display:grid;gap:18px;padding-block:20px 140px}
+.det-head{display:grid;gap:6px}
+.det-head .eyebrow{color:var(--red);letter-spacing:.18em}
+.det-head h2{font-size:clamp(30px,8.6vw,38px);line-height:1.02}
+.det-head p{margin:0;color:var(--muted);font-size:15.5px}
+.det-precio{display:flex;align-items:baseline;gap:10px}
+.det-precio .price{font-size:28px}
+.det-precio small{color:var(--muted);font-size:12.5px}
+.bloque h5{font-family:var(--f-display);font-weight:800;font-size:17px;margin:0 0 10px}
+.intens{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.int-op{border:2px solid var(--line);border-radius:16px;padding:12px 8px 10px;display:grid;justify-items:center;gap:6px;text-align:center;min-height:104px}
+.int-op b{font-family:var(--f-display);font-weight:800;font-size:16px}
+.int-op span{font-size:11.5px;color:var(--muted);line-height:1.25}
+.int-op .granos{display:flex;gap:3px}
+.int-op .granos i{width:11px;height:15px;border-radius:50%;background:var(--line);position:relative}
+.int-op .granos i.on{background:var(--ink-2)}
+.int-op[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+.int-op[aria-pressed="true"] span{color:#e5d6c6}
+.int-op[aria-pressed="true"] .granos i{background:#5b4537}
+.int-op[aria-pressed="true"] .granos i.on{background:var(--gold)}
+.carac{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.carac div{background:var(--cream);border-radius:14px;padding:10px 12px;min-width:0}
+.carac dt{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+.carac dd{margin:0;font-weight:600;font-size:14px;line-height:1.3}
+.det-txt{margin:0;color:#3f322a;font-size:15px;line-height:1.6}
+.mini-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.mini{flex:0 0 120px;display:grid;gap:6px;text-align:left}
+.mini .tile{border-radius:14px;box-shadow:inset 0 -4px 0 var(--red)}
+.mini b{font-family:var(--f-display);font-weight:800;font-size:14px;line-height:1.15}
+.mini .price{font-size:13px;color:var(--muted)}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));padding-top:12px}
+.barra .wrap{display:flex;align-items:center;gap:14px}
+.barra .tot{display:grid;line-height:1.15}
+.barra .tot .price{font-size:22px}
+.barra .tot small{color:var(--muted);font-size:12px}
+.pedir{flex:1;min-width:0;background:var(--ink);color:#fff;border-radius:16px;padding:12px 16px;display:grid;gap:1px;text-align:left}
+.pedir small{color:#cdbcaa;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.pedir b{font-family:var(--f-display);font-weight:800;font-size:15.5px;line-height:1.2}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:#fff;border-radius:16px;padding:14px 18px;font-weight:600;font-size:15px}
+.btn.rojo{background:var(--red)}
+.btn.claro{background:var(--cream);color:var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.stepper{display:flex;align-items:center;gap:4px;background:var(--cream);border-radius:14px;padding:4px}
+.stepper button{width:34px;height:34px;border-radius:10px;background:#fff;font-size:18px;font-weight:600}
+.stepper output{min-width:24px;text-align:center;font-weight:700}
+
+/* ---------- comanda (mesero) ---------- */
+.fab{position:fixed;left:0;right:0;bottom:0;z-index:35;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.fab button{width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--red);color:#fff;border-radius:18px;padding:15px 18px;font-weight:600;box-shadow:0 12px 26px -10px rgba(110,10,13,.6)}
+.velo{position:fixed;inset:0;background:rgba(30,20,14,.5);z-index:50}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;background:#fff;border-radius:26px 26px 0 0;max-height:88vh;overflow:auto;padding-top:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));animation:sube .25s ease both}
+@keyframes sube{from{transform:translateY(30px);opacity:.5}to{transform:none;opacity:1}}
+.sheet .wrap{display:grid;gap:14px}
+.sheet h3{font-size:24px}
+.fila{display:flex;align-items:center;gap:12px;padding-block:10px;border-bottom:1px solid var(--line)}
+.fila .n{flex:1;min-width:0}
+.fila .n b{display:block;font-weight:600}
+.fila .n small{color:var(--muted)}
+label.campo{display:grid;gap:6px;font-weight:600;font-size:13.5px}
+.campo input,.campo textarea{font:inherit;font-weight:400;border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;color:var(--ink);width:100%}
+.mesas{display:flex;flex-wrap:wrap;gap:8px}
+.mesas button{min-width:46px;height:46px;border-radius:12px;background:var(--cream);font-weight:700;font-size:16px}
+.mesas button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;z-index:60;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100% - 32px);text-align:center}
+
+/* ---------- cocina ---------- */
+.cocina{background:#f4efe9;min-height:100vh}
+.k-top{background:var(--ink);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:0;border-bottom:5px solid var(--red)}
+.k-top .wrap{max-width:1200px;display:grid;gap:12px}
+.k-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.k-row img{width:46px;height:46px}
+.k-row h1{font-size:24px;flex:1;min-width:0}
+.estado-con{font-size:12px;padding:5px 10px;border-radius:99px;background:#ffffff1a;color:#eadccc}
+.estado-con.ok{background:#2f7a4a33;color:#bfe8cc}
+.k-tabs{display:flex;gap:4px}
+.k-tabs button{padding:12px 16px;font-weight:600;color:#cdbcaa;border-radius:12px 12px 0 0}
+.k-tabs button[aria-selected="true"]{background:#f4efe9;color:var(--ink)}
+.k-main{max-width:1200px;margin:0 auto;padding-block:16px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filtros button{padding:9px 14px;border-radius:99px;background:#fff;font-weight:600;font-size:14px;border:2px solid var(--line)}
+.filtros button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.filtros button i{font-style:normal;display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:99px;background:var(--red);color:#fff;font-size:12px;margin-left:6px;padding:0 6px}
+.comandas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;align-items:start}
+.cmd{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 6px 18px -10px rgba(30,20,14,.35);border-top:7px solid var(--line);display:grid}
+.cmd.nueva{border-top-color:var(--red)}
+.cmd.preparando{border-top-color:var(--warn)}
+.cmd.lista{border-top-color:var(--ok)}
+.cmd header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:14px 16px 8px}
+.cmd .mesa{font-family:var(--f-display);font-weight:800;font-size:28px;line-height:1}
+.cmd .mesa small{display:block;font-family:var(--f-text);font-weight:500;font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.cmd .hora{text-align:right;font-size:12.5px;color:var(--muted)}
+.cmd .hora b{display:block;font-size:15px;color:var(--ink)}
+.cmd .hora b.tarde{color:var(--red)}
+.cmd ul{list-style:none;margin:0;padding:4px 16px 10px;display:grid;gap:8px}
+.cmd li{display:flex;gap:10px;align-items:baseline;font-size:16px}
+.cmd li .q{font-family:var(--f-display);font-weight:800;min-width:28px}
+.cmd li .nom{flex:1;font-weight:600}
+.int-badge{font-size:11px;font-weight:700;letter-spacing:.08em;padding:3px 8px;border-radius:99px;background:var(--cream);color:var(--ink);white-space:nowrap}
+.int-badge.alto{background:var(--ink);color:#fff}
+.int-badge.bajo{background:#f3e5c8}
+.cmd .nota{margin:0 16px 12px;background:#fff6dc;border-radius:12px;padding:8px 12px;font-size:14px}
+.cmd footer{display:flex;gap:8px;padding:10px 16px 16px;align-items:center}
+.cmd footer .btn{flex:1;padding:12px}
+.cmd .ej{font-size:11px;color:var(--muted);padding:0 16px 10px}
+.vacio{background:#fff;border-radius:20px;padding:32px 20px;text-align:center;color:var(--muted);display:grid;gap:8px;justify-items:center}
+.vacio b{font-family:var(--f-display);font-weight:800;font-size:20px;color:var(--ink)}
+.disp-grupo{margin-bottom:22px}
+.disp-grupo h3{font-size:20px;margin-bottom:10px}
+.disp{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.disp-item{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:10px 12px}
+.disp-item .tile{width:52px;flex:none;border-radius:12px;box-shadow:none}
+.disp-item .n{flex:1;min-width:0;font-weight:600;line-height:1.2}
+.disp-item .n small{display:block;color:var(--muted);font-weight:400}
+.sw{width:56px;height:32px;border-radius:99px;background:var(--ok);position:relative;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:4px;left:28px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.sw[aria-checked="false"]{background:#c9bcb0}
+.sw[aria-checked="false"]::after{left:4px}
+.aviso{background:#fff;border-left:5px solid var(--gold);border-radius:12px;padding:12px 14px;font-size:13.5px;margin-bottom:14px}
+</style>
+
+<div id="app">
+  <!-- PORTADA -->
+  <section class="view on" id="v-inicio" aria-label="Portada de la carta">
+    <header class="hero">
+      <div id="hero-lineas"></div>
+      <div class="wrap hero-in">
+        <img class="logo" src="img/logo.png" alt="Dos Castillos · Café de origen" width="124" height="124">
+        <span class="eyebrow">Nuestra carta</span>
+        <h1>¿Qué te provoca hoy?</h1>
+        <p>Toca una sección y mira cada producto de cerca. Tu mesero toma el pedido en la mesa.</p>
+        <span class="modo-pill" id="pill-mesero" hidden>Modo mesero · toma de pedidos</span>
+      </div>
+    </header>
+    <div class="wrap">
+      <nav class="segs" id="segs" aria-label="Secciones de la carta"></nav>
+      <div class="franja">
+        <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="#1e140e"/><g fill="#c9a24a"><ellipse cx="14" cy="24" rx="4" ry="6"/><ellipse cx="23" cy="21" rx="4" ry="6"/><ellipse cx="32" cy="24" rx="4" ry="6"/></g></svg>
+        <div><b>Tu café negro, a tu gusto</b><span>Americano, prensa francesa y V60 en intensidad baja, media o alta.</span></div>
+      </div>
+      <footer class="pie">
+        <img src="img/logo.png" alt="" width="64" height="64">
+        <div><b>@cafedoscastillos</b> · (321) 278 7690</div>
+        <div>Precios con impuesto al consumo incluido</div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- CATEGORÍA -->
+  <section class="view" id="v-cat" aria-label="Productos">
+    <div class="top">
+      <div class="wrap">
+        <div class="top-row">
+          <button class="btn-c" data-volver aria-label="Volver a la portada">←</button>
+          <h1 id="cat-titulo">Cafés</h1>
+          <img src="img/logo.png" alt="" width="38" height="38">
+        </div>
+        <div class="chips" id="cat-chips" role="tablist" aria-label="Partes de la sección"></div>
+      </div>
+    </div>
+    <div class="wrap" id="cat-cuerpo"></div>
+    <div style="height:110px"></div>
+  </section>
+
+  <!-- DETALLE -->
+  <section class="view" id="v-det" aria-label="Detalle del producto">
+    <div class="wrap" id="det"></div>
+  </section>
+
+  <!-- COCINA -->
+  <section class="view cocina" id="v-cocina" aria-label="Cocina">
+    <header class="k-top">
+      <div class="wrap">
+        <div class="k-row">
+          <img src="img/logo.png" alt="" width="46" height="46">
+          <h1>Cocina · Comandas</h1>
+          <span class="estado-con" id="k-con">Conectando…</span>
+        </div>
+        <div class="k-tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-ktab="comandas">Comandas</button>
+          <button role="tab" aria-selected="false" data-ktab="disp">Disponibilidad</button>
+        </div>
+      </div>
+    </header>
+    <main class="k-main">
+      <div id="k-aviso"></div>
+      <div id="k-comandas">
+        <div class="filtros" id="k-filtros"></div>
+        <div class="comandas" id="k-lista"></div>
+      </div>
+      <div id="k-disp" hidden></div>
+    </main>
+  </section>
+</div>
+<div id="capa"></div>
+
+<script type="application/json" id="catalogo">{"categorias": [{"id": "cafes", "nombre": "Cafés", "lema": "Café de origen Dos Castillos, del grano a tu taza.", "foto": "img/cafes-portada.jpg", "arte": "", "fondo": "#f1e4d3", "secciones": ["Calientes", "Métodos de origen", "Fríos"], "orden": 1}, {"id": "tortas", "nombre": "Tortas y pastelería", "lema": "Hechas con cariño para acompañar tu café.", "foto": "img/redvelvet.jpg", "arte": "", "fondo": "#f4dedb", "secciones": ["Tortas", "Pastelería"], "orden": 2}, {"id": "cocteles", "nombre": "Cócteles de café", "lema": "Nuestro café de origen, para brindar.", "foto": "", "arte": "martini-rosso", "fondo": "#2b1d15", "secciones": ["Martinis", "Clásicos con café", "Sin licor"], "orden": 3}], "productos": [{"id": "espresso", "categoria": "cafes", "seccion": "Calientes", "nombre": "Espresso", "precio": 7100, "descripcion": "Intenso y concentrado", "detalle": "Una extracción corta de nuestro café de origen. Crema espesa, cuerpo alto y final largo. La forma más pura de probar el grano.", "caracteristicas": [["Tamaño", "1,5 oz"], ["Servido", "Caliente"], ["Leche", "No lleva"], ["Perfil", "Cuerpo alto"]], "intensidad": false, "marida": ["galleta-ny", "croissant"], "arte": "espresso", "foto": "img/espresso.jpg", "etiqueta": "", "orden": 1, "foto_provisional": false}, {"id": "americano", "categoria": "cafes", "seccion": "Calientes", "nombre": "Americano", "precio": 8300, "descripcion": "Espresso alargado con agua", "detalle": "Nuestro café negro de la casa: espresso alargado con agua caliente. Tú eliges la intensidad y el barista ajusta la proporción de café.", "caracteristicas": [["Tamaño", "8 oz"], ["Servido", "Caliente"], ["Leche", "No lleva"], ["Perfil", "A tu gusto"]], "intensidad": true, "marida": ["waffle-pandebono", "croissant"], "arte": "americano", "foto": "img/americano.jpg", "etiqueta": "Café negro", "orden": 2, "foto_provisional": false}, {"id": "macchiato", "categoria": "cafes", "seccion": "Calientes", "nombre": "Macchiato", "precio": 8600, "descripcion": "Espresso con un toque de espuma", "detalle": "Espresso “manchado” con una cucharada de espuma de leche. Mantiene la fuerza del café y suaviza el primer sorbo.", "caracteristicas": [["Tamaño", "2 oz"], ["Servido", "Caliente"], ["Leche", "Un toque"], ["Perfil", "Intenso"]], "intensidad": false, "marida": ["galleta-ny"], "arte": "macchiato", "foto": "img/macchiato.jpg", "etiqueta": "", "orden": 3, "foto_provisional": true}, {"id": "cappuccino", "categoria": "cafes", "seccion": "Calientes", "nombre": "Cappuccino", "precio": 10800, "descripcion": "Espresso, leche y espuma", "detalle": "Partes iguales de espresso, leche texturizada y espuma cremosa, terminado con arte latte.", "caracteristicas": [["Tamaño", "6 oz"], ["Servido", "Caliente"], ["Leche", "Sí"], ["Perfil", "Cremoso"]], "intensidad": false, "marida": ["croissant", "red-velvet"], "arte": "cappuccino", "foto": "img/cappuccino.jpg", "etiqueta": "", "orden": 4, "foto_provisional": false}, {"id": "latte", "categoria": "cafes", "seccion": "Calientes", "nombre": "Café latte", "precio": 10800, "descripcion": "Suave, con leche texturizada", "detalle": "Espresso con abundante leche texturizada y una capa fina de espuma. El más suave de la barra.", "caracteristicas": [["Tamaño", "10 oz"], ["Servido", "Caliente"], ["Leche", "Sí"], ["Perfil", "Suave"]], "intensidad": false, "marida": ["torta-vasca", "galleta-ny"], "arte": "latte", "foto": "img/latte.jpg", "etiqueta": "", "orden": 5, "foto_provisional": true}, {"id": "mocaccino", "categoria": "cafes", "seccion": "Calientes", "nombre": "Mocaccino", "precio": 12900, "descripcion": "Espresso, chocolate y leche", "detalle": "Espresso con chocolate y leche texturizada, coronado con crema y hilos de chocolate.", "caracteristicas": [["Tamaño", "10 oz"], ["Servido", "Caliente"], ["Leche", "Sí"], ["Perfil", "Dulce"]], "intensidad": false, "marida": ["croissant"], "arte": "mocaccino", "foto": "", "etiqueta": "", "orden": 6, "foto_provisional": false}, {"id": "prensa-francesa", "categoria": "cafes", "seccion": "Métodos de origen", "nombre": "Prensa francesa", "precio": 10200, "descripcion": "Cuerpo pleno, por inmersión", "detalle": "El café reposa en el agua y se filtra con la malla metálica. Conserva los aceites del grano: taza con más cuerpo y textura.", "caracteristicas": [["Tamaño", "12 oz"], ["Servido", "Caliente"], ["Leche", "No lleva"], ["Método", "Inmersión"]], "intensidad": true, "marida": ["waffle-pandebono"], "arte": "prensa", "foto": "img/prensa-francesa.jpg", "etiqueta": "Café negro", "orden": 1, "foto_provisional": false}, {"id": "v60", "categoria": "cafes", "seccion": "Métodos de origen", "nombre": "V60", "precio": 10200, "descripcion": "Filtrado limpio, notas frutales", "detalle": "Filtrado a mano en cono V60 con papel. Taza limpia y brillante que deja ver las notas frutales del café de origen.", "caracteristicas": [["Tamaño", "10 oz"], ["Servido", "Caliente"], ["Leche", "No lleva"], ["Método", "Filtrado"]], "intensidad": true, "marida": ["torta-frutos-rojos"], "arte": "v60", "foto": "img/v60.jpg", "etiqueta": "Café negro", "orden": 2, "foto_provisional": false}, {"id": "cold-brew", "categoria": "cafes", "seccion": "Fríos", "nombre": "Cold brew", "precio": 12200, "descripcion": "Extraído en frío por horas", "detalle": "Café extraído en agua fría durante horas. Sale naturalmente dulce, con poca acidez, y se sirve sobre hielo.", "caracteristicas": [["Tamaño", "12 oz"], ["Servido", "Con hielo"], ["Leche", "No lleva"], ["Perfil", "Dulce natural"]], "intensidad": false, "marida": ["galleta-ny"], "arte": "coldbrew", "foto": "", "etiqueta": "", "orden": 1, "foto_provisional": false}, {"id": "iced-latte", "categoria": "cafes", "seccion": "Fríos", "nombre": "Iced latte", "precio": 13600, "descripcion": "Espresso, leche fría y hielo", "detalle": "Doble espresso sobre leche fría y hielo. Refrescante y suave.", "caracteristicas": [["Tamaño", "14 oz"], ["Servido", "Con hielo"], ["Leche", "Sí"], ["Perfil", "Suave"]], "intensidad": false, "marida": ["red-velvet"], "arte": "icedlatte", "foto": "img/iced-latte.jpg", "etiqueta": "", "orden": 2, "foto_provisional": false}, {"id": "frappe", "categoria": "cafes", "seccion": "Fríos", "nombre": "Frappé de café", "precio": 16000, "descripcion": "Granizado con chocolate y crema", "detalle": "Nuestro café de origen granizado con hielo, salsa de chocolate en la copa, crema batida y cereza.", "caracteristicas": [["Tamaño", "14 oz"], ["Servido", "Granizado"], ["Leche", "Sí"], ["Perfil", "Dulce"]], "intensidad": false, "marida": ["galleta-ny"], "arte": "frappe", "foto": "img/frappe.jpg", "etiqueta": "Nuevo", "orden": 3, "foto_provisional": false}, {"id": "red-velvet", "categoria": "tortas", "seccion": "Tortas", "nombre": "Red Velvet", "precio": 11000, "descripcion": "Bizcocho rojo con crema de queso", "detalle": "Capas de bizcocho rojo aterciopelado con crema de queso y migas de bizcocho por encima.", "caracteristicas": [["Porción", "1 tajada"], ["Contiene", "Gluten, lácteos, huevo"], ["Ideal con", "Americano"]], "intensidad": false, "marida": ["americano", "cappuccino"], "arte": "redvelvet", "foto": "img/redvelvet.jpg", "etiqueta": "Nuevo", "orden": 1, "foto_provisional": false}, {"id": "torta-vasca", "categoria": "tortas", "seccion": "Tortas", "nombre": "Torta vasca", "precio": 10500, "descripcion": "Frutos rojos, maracuyá o arequipe", "detalle": "Cheesecake horneado a alta temperatura: superficie tostada y centro cremoso. Elige el acompañante: frutos rojos, maracuyá o arequipe.", "caracteristicas": [["Porción", "1 tajada"], ["Salsas", "Frutos rojos, maracuyá o arequipe"], ["Contiene", "Lácteos, huevo, gluten"]], "intensidad": false, "marida": ["americano", "v60"], "arte": "vasca", "foto": "", "etiqueta": "", "orden": 2, "foto_provisional": false}, {"id": "torta-frutos-rojos", "categoria": "tortas", "seccion": "Tortas", "nombre": "Torta de frutos rojos", "precio": 10500, "descripcion": "Esponjosa, con fresas y arándanos", "detalle": "Bizcocho esponjoso con crema, fresas y arándanos frescos.", "caracteristicas": [["Porción", "1 tajada"], ["Contiene", "Gluten, lácteos, huevo"], ["Ideal con", "V60"]], "intensidad": false, "marida": ["v60", "latte"], "arte": "frutosrojos", "foto": "", "etiqueta": "", "orden": 3, "foto_provisional": false}, {"id": "waffle-pandebono", "categoria": "tortas", "seccion": "Pastelería", "nombre": "Waffle de pandebono", "precio": 15900, "descripcion": "Recién hecho, con queso", "detalle": "Masa de pandebono hecha waffle al momento: crocante por fuera, con queso derretido por dentro. Sale caliente de la waflera.", "caracteristicas": [["Porción", "1 waffle"], ["Servido", "Caliente"], ["Contiene", "Lácteos, huevo"]], "intensidad": false, "marida": ["americano", "prensa-francesa"], "arte": "waffle", "foto": "", "etiqueta": "", "orden": 1, "foto_provisional": false}, {"id": "croissant", "categoria": "tortas", "seccion": "Pastelería", "nombre": "Croissant", "precio": 7500, "descripcion": "De mantequilla, horneado del día", "detalle": "Hojaldre de mantequilla horneado cada mañana. Ligero, dorado y crocante.", "caracteristicas": [["Porción", "1 unidad"], ["Horneado", "Del día"], ["Contiene", "Gluten, lácteos, huevo"]], "intensidad": false, "marida": ["cappuccino", "espresso"], "arte": "croissant", "foto": "img/croissant.jpg", "etiqueta": "", "orden": 2, "foto_provisional": false}, {"id": "galleta-ny", "categoria": "tortas", "seccion": "Pastelería", "nombre": "Galleta New York", "precio": 9800, "descripcion": "Crocante por fuera, suave por dentro", "detalle": "Galleta gruesa estilo New York con trozos de chocolate. Bordes crocantes y centro suave.", "caracteristicas": [["Porción", "1 unidad grande"], ["Contiene", "Gluten, lácteos, huevo"], ["Ideal con", "Cold brew"]], "intensidad": false, "marida": ["cold-brew", "latte"], "arte": "galleta", "foto": "", "etiqueta": "", "orden": 3, "foto_provisional": false}, {"id": "martini-rosso", "categoria": "cocteles", "seccion": "Martinis", "nombre": "Martini Rosso", "precio": 38000, "descripcion": "Vermut rojo con espresso", "detalle": "Vermut rojo agitado con espresso recién extraído y hielo. Servido en copa fría con granos de café.", "caracteristicas": [["Base", "Vermut rojo"], ["Café", "Espresso"], ["Servido", "Copa fría"], ["Licor", "Sí · +18"]], "intensidad": false, "marida": ["torta-vasca"], "arte": "martini-rosso", "foto": "", "etiqueta": "+18", "orden": 1, "foto_provisional": false}, {"id": "martini-bianco", "categoria": "cocteles", "seccion": "Martinis", "nombre": "Martini Bianco", "precio": 38000, "descripcion": "Vermut blanco con espresso", "detalle": "Vermut blanco agitado con espresso y hielo. Más ligero y floral que el Rosso.", "caracteristicas": [["Base", "Vermut blanco"], ["Café", "Espresso"], ["Servido", "Copa fría"], ["Licor", "Sí · +18"]], "intensidad": false, "marida": ["galleta-ny"], "arte": "martini-bianco", "foto": "", "etiqueta": "+18", "orden": 2, "foto_provisional": false}, {"id": "martini-fiero", "categoria": "cocteles", "seccion": "Martinis", "nombre": "Martini Fiero", "precio": 40000, "descripcion": "Aperitivo de naranja con cold brew", "detalle": "Aperitivo de naranja con cold brew y hielo. Cítrico, amargo y refrescante.", "caracteristicas": [["Base", "Aperitivo de naranja"], ["Café", "Cold brew"], ["Servido", "Copa fría"], ["Licor", "Sí · +18"]], "intensidad": false, "marida": ["torta-frutos-rojos"], "arte": "martini-fiero", "foto": "", "etiqueta": "+18", "orden": 3, "foto_provisional": false}, {"id": "carajillo", "categoria": "cocteles", "seccion": "Clásicos con café", "nombre": "Carajillo 43", "precio": 45000, "descripcion": "Espresso y Licor 43 en hielo", "detalle": "Licor 43 sobre hielo y espresso agitado encima. Dulce de vainilla y cítricos con el amargo del café.", "caracteristicas": [["Base", "Licor 43"], ["Café", "Espresso"], ["Servido", "En hielo"], ["Licor", "Sí · +18"]], "intensidad": false, "marida": ["red-velvet"], "arte": "carajillo", "foto": "", "etiqueta": "+18", "orden": 1, "foto_provisional": false}, {"id": "cafe-irlandes", "categoria": "cocteles", "seccion": "Clásicos con café", "nombre": "Café irlandés", "precio": 42000, "descripcion": "Café, whisky y crema", "detalle": "Café caliente con whisky y azúcar, coronado con una capa de crema fría.", "caracteristicas": [["Base", "Whisky"], ["Café", "Filtrado caliente"], ["Servido", "Caliente"], ["Licor", "Sí · +18"]], "intensidad": false, "marida": ["galleta-ny"], "arte": "irlandes", "foto": "", "etiqueta": "+18", "orden": 2, "foto_provisional": false}, {"id": "cold-brew-baileys", "categoria": "cocteles", "seccion": "Clásicos con café", "nombre": "Cold brew capuchino", "precio": 40000, "descripcion": "Cold brew, espuma y Baileys", "detalle": "Cold brew con Baileys y espuma fría cremosa por encima.", "caracteristicas": [["Base", "Baileys"], ["Café", "Cold brew"], ["Servido", "Frío"], ["Licor", "Sí · +18"]], "intensidad": false, "marida": ["croissant"], "arte": "coldbaileys", "foto": "", "etiqueta": "+18", "orden": 3, "foto_provisional": false}, {"id": "coffee-tonic", "categoria": "cocteles", "seccion": "Sin licor", "nombre": "Coffee tonic", "precio": 38000, "descripcion": "Espresso, agua tónica y cítricos", "detalle": "Agua tónica con hielo y espresso servido encima, con rodaja de naranja. Burbujeante, amargo y cítrico.", "caracteristicas": [["Base", "Agua tónica"], ["Café", "Espresso"], ["Servido", "Con hielo"], ["Licor", "No lleva"]], "intensidad": false, "marida": ["torta-frutos-rojos"], "arte": "tonic", "foto": "", "etiqueta": "Sin licor", "orden": 1, "foto_provisional": false}]}</script>
+<script>/* Dos Castillos · ilustraciones vectoriales de producto (viewBox 0 0 200 200).
+   Se usan cuando un producto no tiene foto. Paleta de marca. */
+(function () {
+  const C = {
+    ink: "#2a1a11", coffee: "#3b2215", crema: "#c98a4b", cremaD: "#8a4b22",
+    milk: "#f6ebdc", foam: "#fffaf2", red: "#9f1014", redD: "#6e0a0d", gold: "#c9a24a",
+    glass: "rgba(255,255,255,.55)", glassLine: "rgba(42,26,17,.28)", white: "#ffffff", line: "#e3d3bf",
+  };
+  const shadow = (rx = 60, cy = 176) => `<ellipse cx="100" cy="${cy}" rx="${rx}" ry="8" fill="#000" opacity=".13"/>`;
+  const saucer = (cy = 160, rx = 62) =>
+    `<ellipse cx="100" cy="${cy}" rx="${rx}" ry="13" fill="${C.white}" stroke="${C.line}" stroke-width="2"/>` +
+    `<ellipse cx="100" cy="${cy - 1}" rx="${rx * 0.58}" ry="6.5" fill="#f2e8db"/>`;
+  const beans = (x, y, s = 1) => [0, 1, 2].map(i => {
+    const bx = x + i * 13 * s, by = y + (i % 2) * 4 * s;
+    return `<g transform="translate(${bx} ${by}) rotate(${-20 + i * 25}) scale(${s})"><ellipse rx="6" ry="8.5" fill="${C.coffee}"/><path d="M0 -7 Q-3 0 0 7" stroke="#6b3c22" stroke-width="1.6" fill="none"/></g>`;
+  }).join("");
+  const ice = (x, y, r = 0) => `<rect x="${x}" y="${y}" width="20" height="20" rx="4" transform="rotate(${r} ${x + 10} ${y + 10})" fill="rgba(255,255,255,.55)" stroke="rgba(255,255,255,.9)" stroke-width="1.5"/>`;
+  const straw = (x1, y1, x2, y2, col = C.red) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="7" stroke-linecap="round"/>`;
+  const steam = (x) => `<g stroke="${C.white}" stroke-width="4" stroke-linecap="round" fill="none" opacity=".75"><path d="M${x - 12} 60 q-8 -10 0 -20 q8 -10 0 -20"/><path d="M${x + 8} 66 q-8 -10 0 -20 q8 -10 0 -20"/></g>`;
+
+  // taza de cerámica (cx centrado en 100). w = ancho, top = y del borde, h = alto
+  const cup = (w, top, h, body = C.white, rim = C.crema, inner = C.cremaD, band = true) => {
+    const l = 100 - w / 2, r = 100 + w / 2;
+    return `<path d="M${r - 2} ${top + 14} q30 -2 28 18 q-2 18 -30 16" fill="none" stroke="${C.line}" stroke-width="11" stroke-linecap="round"/>` +
+      `<path d="M${r - 2} ${top + 14} q30 -2 28 18 q-2 18 -30 16" fill="none" stroke="${body}" stroke-width="6" stroke-linecap="round"/>` +
+      `<path d="M${l} ${top} H${r} V${top + h * 0.45} Q${r} ${top + h} 100 ${top + h} Q${l} ${top + h} ${l} ${top + h * 0.45} Z" fill="${body}" stroke="${C.line}" stroke-width="2"/>` +
+      (band ? `<path d="M${l + 1} ${top + 16} H${r - 1}" stroke="${C.red}" stroke-width="5"/>` : "") +
+      `<ellipse cx="100" cy="${top}" rx="${w / 2}" ry="${w * 0.12}" fill="${C.white}" stroke="${C.line}" stroke-width="2"/>` +
+      `<ellipse cx="100" cy="${top + 1}" rx="${w / 2 - 5}" ry="${w * 0.12 - 3}" fill="${rim}"/>` +
+      (inner ? `<ellipse cx="100" cy="${top + 1}" rx="${w / 2 - 14}" ry="${Math.max(2, w * 0.12 - 7)}" fill="${inner}" opacity=".55"/>` : "");
+  };
+  // vaso recto/troncocónico con capas [{color, from(0-1)}] de abajo hacia arriba
+  const tumbler = (wTop, wBot, top, bot, layers, extra = "") => {
+    const lt = 100 - wTop / 2, rt = 100 + wTop / 2, lb = 100 - wBot / 2, rb = 100 + wBot / 2;
+    const id = "g" + Math.random().toString(36).slice(2, 8);
+    const H = bot - top;
+    const rects = layers.map(L => `<rect x="0" y="${top + H * (1 - L.to)}" width="200" height="${H * (L.to - L.from)}" fill="${L.c}"/>`).join("");
+    return `<defs><clipPath id="${id}"><path d="M${lt + 3} ${top} L${rt - 3} ${top} L${rb - 3} ${bot - 3} Q100 ${bot + 2} ${lb + 3} ${bot - 3} Z"/></clipPath></defs>` +
+      `<g clip-path="url(#${id})">${rects}${extra}</g>` +
+      `<path d="M${lt} ${top} L${lb} ${bot} Q100 ${bot + 5} ${rb} ${bot} L${rt} ${top}" fill="${C.glass}" fill-opacity=".18" stroke="${C.glassLine}" stroke-width="2.5"/>` +
+      `<ellipse cx="100" cy="${top}" rx="${wTop / 2}" ry="5" fill="none" stroke="${C.glassLine}" stroke-width="2.5"/>` +
+      `<path d="M${lt + 9} ${top + 12} L${lb + 8} ${bot - 14}" stroke="#fff" stroke-width="4" opacity=".55" stroke-linecap="round"/>`;
+  };
+  const martini = (liq) => shadow(40) +
+    `<path d="M100 120 V168" stroke="${C.glassLine}" stroke-width="4"/><ellipse cx="100" cy="170" rx="30" ry="6" fill="rgba(255,255,255,.35)" stroke="${C.glassLine}" stroke-width="2.5"/>` +
+    `<path d="M50 62 L100 122 L150 62 Z" fill="rgba(255,255,255,.12)" stroke="${C.glassLine}" stroke-width="2.5" stroke-linejoin="round"/>` +
+    `<path d="M57 70 L100 120 L143 70 Z" fill="${liq}"/>` +
+    `<path d="M57 70 L143 70 L136 78 L64 78 Z" fill="${C.crema}" opacity=".9"/>` +
+    `<ellipse cx="100" cy="62" rx="50" ry="5" fill="none" stroke="${C.glassLine}" stroke-width="2.5"/>` +
+    beans(86, 66, .8);
+
+  const A = {
+    espresso: () => shadow() + saucer(160) + steam(100) + cup(64, 112, 46),
+    macchiato: () => shadow() + saucer(160) + steam(100) + cup(64, 112, 46) + `<ellipse cx="100" cy="113" rx="13" ry="4.5" fill="${C.foam}"/>`,
+    americano: () => shadow(52) + steam(96) + cup(80, 82, 84, C.red, C.coffee, null, false) +
+      `<g transform="translate(100 128)"><path d="M0 -15 L19 0 L0 15 L-19 0 Z" fill="${C.ink}" stroke="${C.gold}" stroke-width="2"/><path d="M-8 2 l5 -5 l4 4 l4 -6 l3 4" stroke="${C.gold}" stroke-width="1.6" fill="none"/></g>`,
+    cappuccino: () => shadow(66) + saucer(162, 68) + cup(96, 108, 52, C.white, C.crema, null) +
+      `<path d="M100 122 c-14 -6 -22 -14 -10 -18 c6 -2 9 3 10 5 c1 -2 4 -7 10 -5 c12 4 4 12 -10 18z" fill="${C.foam}"/>`,
+    latte: () => shadow(44) + saucer(166, 52) + tumbler(58, 48, 70, 160, [{ c: C.milk, from: 0, to: .42 }, { c: "#b8804f", from: .42, to: .78 }, { c: C.foam, from: .78, to: .92 }]),
+    mocaccino: () => shadow(66) + saucer(162, 68) + cup(92, 110, 50, C.white, C.foam, null) +
+      `<path d="M66 108 q8 -20 20 -14 q6 -16 20 -10 q14 -8 20 8 q12 2 8 16 z" fill="${C.foam}" stroke="${C.line}" stroke-width="1.5"/>` +
+      `<path d="M72 104 q10 -6 18 0 t18 0 t18 0" stroke="#5a2d17" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M80 96 q8 -5 16 0 t16 0" stroke="#5a2d17" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+    prensa: () => shadow(52) +
+      `<rect x="98" y="26" width="4" height="32" fill="#7a6a5c"/><circle cx="100" cy="24" r="7" fill="${C.ink}"/>` +
+      `<rect x="62" y="56" width="76" height="10" rx="3" fill="${C.ink}"/>` +
+      tumbler(70, 70, 66, 162, [{ c: C.coffee, from: 0, to: .78 }, { c: C.crema, from: .78, to: .84 }]) +
+      `<path d="M134 78 q28 0 28 28 q0 28 -28 28" stroke="${C.ink}" stroke-width="8" fill="none" stroke-linecap="round"/>` +
+      `<rect x="62" y="150" width="76" height="12" rx="3" fill="${C.ink}"/><path d="M64 66 V150 M136 66 V150" stroke="${C.ink}" stroke-width="3"/>`,
+    v60: () => shadow(50) +
+      `<path d="M58 40 H142 L112 96 H88 Z" fill="${C.red}" stroke="${C.redD}" stroke-width="2" stroke-linejoin="round"/>` +
+      `<path d="M66 40 L72 30 H128 L134 40" fill="#fbf6ee" stroke="${C.line}" stroke-width="2"/>` +
+      `<path d="M74 52 L126 52 M80 66 L120 66 M86 80 L114 80" stroke="${C.redD}" stroke-width="2" opacity=".5"/>` +
+      `<rect x="80" y="96" width="40" height="7" rx="2" fill="${C.redD}"/>` +
+      tumbler(72, 62, 104, 166, [{ c: "#7a4524", from: 0, to: .55 }]) +
+      `<path d="M100 103 V122" stroke="#7a4524" stroke-width="3" stroke-dasharray="4 4"/>`,
+    coldbrew: () => shadow(44) + tumbler(64, 54, 64, 166, [{ c: "#2d190e", from: 0, to: .86 }], ice(74, 74, 12) + ice(102, 84, -10) + ice(84, 100, 22)) + straw(118, 34, 108, 120),
+    icedlatte: () => shadow(44) + tumbler(64, 54, 60, 166, [{ c: C.milk, from: 0, to: .48 }, { c: "#9a6238", from: .48, to: .66 }, { c: "#5a321b", from: .66, to: .86 }], ice(72, 72, 12) + ice(104, 80, -14) + ice(86, 112, 20)) + straw(122, 30, 110, 120),
+    frappe: () => shadow(44) + tumbler(70, 52, 74, 166, [{ c: "#b78557", from: 0, to: .98 }], `<path d="M70 80 q6 30 -2 60 M96 78 q-6 30 4 70 M124 82 q-8 34 0 64" stroke="#4a2412" stroke-width="5" fill="none"/>`) +
+      `<path d="M66 74 q2 -18 18 -16 q4 -16 18 -12 q14 -6 20 10 q16 0 12 18 z" fill="${C.foam}" stroke="${C.line}" stroke-width="1.5"/><circle cx="104" cy="44" r="6" fill="${C.red}"/>`,
+    redvelvet: () => A.slice("#a0151c", C.foam, `<g fill="#b51f27">${[[70, 76], [84, 70], [100, 74], [116, 70], [130, 76], [92, 80], [120, 82], [76, 84]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.2"/>`).join("")}</g>`),
+    vasca: () => shadow(66, 168) + `<ellipse cx="100" cy="160" rx="70" ry="13" fill="${C.white}" stroke="${C.line}" stroke-width="2"/>` +
+      `<path d="M40 118 L142 82 L160 120 L160 148 L40 148 Z" fill="#f2d79c"/><path d="M40 118 L142 82 L160 120 L58 156 Z" fill="#f6e2b0" opacity=".0"/>` +
+      `<path d="M40 112 Q46 104 60 106 L142 78 Q160 84 160 112 L160 122 L40 124 Z" fill="#6a3416"/><path d="M48 110 L140 80" stroke="#3f1d0b" stroke-width="5" opacity=".5" stroke-linecap="round"/>` +
+      `<path d="M40 148 L160 148" stroke="#e6c27a" stroke-width="3"/><path d="M58 140 q20 6 40 0 q-6 14 -20 14 q-16 0 -20 -14z" fill="${C.red}"/>`,
+    frutosrojos: () => A.slice("#f7e7d2", "#fff3f3", `<g>${[[72, 70, "#c0182a"], [92, 64, "#3b3f7a"], [108, 70, "#c0182a"], [124, 64, "#3b3f7a"], [84, 78, "#3b3f7a"], [118, 80, "#c0182a"]].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="7" fill="${c}"/><circle cx="${x - 2}" cy="${y - 2}" r="2" fill="#fff" opacity=".5"/>`).join("")}</g>`, "#e05a6a"),
+    slice: (sponge, cream, top, mid = cream) => shadow(66, 168) + `<ellipse cx="100" cy="160" rx="70" ry="13" fill="${C.white}" stroke="${C.line}" stroke-width="2"/>` +
+      `<path d="M44 86 L150 72 L156 148 L44 152 Z" fill="${sponge}"/>` +
+      `<path d="M44 108 L152 98 L153 108 L44 116 Z M44 130 L154 122 L155 132 L44 138 Z" fill="${mid}"/>` +
+      `<path d="M40 86 Q100 60 152 70 L152 78 Q100 70 40 92 Z" fill="${cream}"/><path d="M40 86 Q100 60 152 70" stroke="${C.line}" stroke-width="1.5" fill="none"/>` + top,
+    waffle: () => shadow(68) + `<ellipse cx="100" cy="150" rx="74" ry="16" fill="${C.white}" stroke="${C.line}" stroke-width="2"/>` +
+      `<g transform="translate(100 118) scale(1 .62)"><circle r="64" fill="#d9a04a" stroke="#a86d22" stroke-width="5"/>` +
+      `<g stroke="#a86d22" stroke-width="5" opacity=".8">${[-42, -21, 0, 21, 42].map(v => `<line x1="${v}" y1="-60" x2="${v}" y2="60"/><line x1="-60" y1="${v}" x2="60" y2="${v}"/>`).join("")}</g>` +
+      `<circle r="64" fill="none" stroke="#a86d22" stroke-width="6"/></g><path d="M78 104 q10 10 22 4 q10 -6 20 2" stroke="#fff2c4" stroke-width="7" fill="none" stroke-linecap="round" opacity=".9"/>`,
+    croissant: () => shadow(66) + `<ellipse cx="100" cy="156" rx="70" ry="13" fill="${C.white}" stroke="${C.line}" stroke-width="2"/>` +
+      `<g stroke="#9c5a1c" stroke-width="2.5" stroke-linejoin="round">` +
+      `<path d="M38 138 Q34 116 54 106 L72 128 Q58 140 38 138Z" fill="#d58b36"/>` +
+      `<path d="M162 138 Q166 116 146 106 L128 128 Q142 140 162 138Z" fill="#d58b36"/>` +
+      `<path d="M54 106 Q62 86 80 84 L90 130 Q78 134 72 128Z" fill="#e3a04a"/>` +
+      `<path d="M146 106 Q138 86 120 84 L110 130 Q122 134 128 128Z" fill="#e3a04a"/>` +
+      `<path d="M80 84 Q100 70 120 84 L110 130 Q100 134 90 130Z" fill="#eab25a"/></g>` +
+      `<path d="M88 92 Q100 86 112 92" stroke="#fff2c4" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+    galleta: () => shadow(62) + `<ellipse cx="100" cy="156" rx="68" ry="13" fill="${C.white}" stroke="${C.line}" stroke-width="2"/>` +
+      `<g transform="translate(100 118) scale(1 .7)"><path d="M-60 -4 Q-62 -50 -10 -58 Q50 -64 60 -10 Q64 44 6 56 Q-58 60 -60 -4Z" fill="#c88a45" stroke="#94591f" stroke-width="3"/>` +
+      `${[[-30, -26], [8, -36], [30, -6], [-12, 6], [20, 28], [-36, 18], [42, -32]].map(([x, y]) => `<path d="M${x} ${y} l9 -3 l4 8 l-8 5 z" fill="#3a1d0e"/>`).join("")}</g>`,
+    "martini-rosso": () => martini("#6e1410"),
+    "martini-bianco": () => martini("#e6d39a"),
+    "martini-fiero": () => martini("#e0661c") + `<path d="M138 56 a14 14 0 1 1 -1 0.1" fill="#f19a3e" stroke="#c4581a" stroke-width="2"/>`,
+    carajillo: () => shadow(46) + tumbler(78, 72, 92, 164, [{ c: "#e0a83a", from: 0, to: .45 }, { c: "#5a2f17", from: .45, to: .84 }, { c: C.crema, from: .84, to: .9 }], ice(70, 104, 10) + ice(104, 108, -12) + ice(86, 132, 24)) + beans(86, 86, .7),
+    irlandes: () => shadow(40) + `<path d="M100 150 V168" stroke="${C.glassLine}" stroke-width="5"/><ellipse cx="100" cy="170" rx="30" ry="6" fill="rgba(255,255,255,.35)" stroke="${C.glassLine}" stroke-width="2.5"/>` +
+      tumbler(70, 54, 58, 150, [{ c: "#3a1f12", from: 0, to: .72 }, { c: C.foam, from: .72, to: .92 }]) +
+      `<path d="M134 74 q22 2 20 24 q-2 20 -24 20" stroke="${C.glassLine}" stroke-width="6" fill="none"/>` + `<circle cx="100" cy="60" r="3" fill="${C.crema}"/>`,
+    coldbaileys: () => shadow(44) + tumbler(64, 54, 56, 166, [{ c: "#3a1f12", from: 0, to: .62 }, { c: "#c8a27a", from: .62, to: .7 }, { c: C.foam, from: .7, to: .92 }], ice(76, 120, 10) + ice(104, 128, -12)),
+    tonic: () => shadow(40) + tumbler(54, 50, 46, 166, [{ c: "#f4f1e4", from: 0, to: .55 }, { c: "#9a5a2c", from: .55, to: .72 }, { c: "#4a2513", from: .72, to: .9 }],
+      `${[[86, 150], [96, 136], [110, 154], [104, 120], [90, 110], [112, 98]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.5" fill="#fff" opacity=".9"/>`).join("")}` + ice(80, 112, 14) + ice(98, 124, -8)) +
+      `<g transform="translate(122 52)"><circle r="18" fill="#f5a03c" stroke="#d6731b" stroke-width="3"/><circle r="12" fill="#ffc46b"/>${[0, 45, 90, 135].map(a => `<line x1="0" y1="0" x2="${12 * Math.cos(a * Math.PI / 180)}" y2="${12 * Math.sin(a * Math.PI / 180)}" stroke="#e88a2c" stroke-width="2" transform="rotate(${a}) "/>`).join("")}</g>`,
+  };
+  A.slice = A.slice; // usado por tortas
+
+  window.DC_ARTE = function (key, oscuro) {
+    const f = A[key];
+    if (!f || key === "slice") return "";
+    let s = f();
+    if (oscuro) s = s.split(C.glassLine).join("rgba(255,236,214,.6)").split('fill="#000" opacity=".13"').join('fill="#000" opacity=".35"');
+    return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${s}</svg>`;
+  };
+  // líneas de montaña doradas (motivo del logo) para fondos
+  window.DC_LINEAS = function (color = "#c9a24a", op = 0.35) {
+    return `<svg class="lineas" viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="${color}" stroke-width="1.2" opacity="${op}">` +
+      `<path d="M-10 150 Q30 118 60 132 T120 116 T210 128"/><path d="M-10 164 Q34 134 66 148 T128 132 T210 144"/><path d="M-10 178 Q38 150 72 164 T136 148 T210 160"/></g></svg>`;
+  };
+})();
+</script>
+<script>
+/* =========================================================
+   CONFIGURACIÓN · Supabase
+   Para usar la base de datos propia, pega aquí la URL del proyecto y la
+   llave pública (anon). Si quedan vacías, la carta usa los datos de abajo.
+   ========================================================= */
+const CONFIG = {
+  supabaseUrl: "",      // ej: "https://abcd1234.supabase.co"
+  supabaseAnonKey: "",  // Settings → API → anon public
+};
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pesos = n => "$" + Math.round(Number(n) || 0).toLocaleString("es-CO").replace(/,/g, ".");
+const INT = { bajo: { t: "Bajo", f: "baja", d: "Suave y aromático", g: 1 }, medio: { t: "Medio", f: "media", d: "Balanceado, como lo sugiere el barista", g: 2 }, alto: { t: "Alto", f: "alta", d: "Más café, más cuerpo", g: 3 } };
+const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+
+let DATA = JSON.parse($("#catalogo").textContent);
+let AGOTADOS = new Set();
+const modo = () => ({ mesero: "mesero", cocina: "cocina" }[location.hash.slice(1)] || "cliente");
+const st = { cat: null, prod: null, intens: "medio", cant: 1, comanda: ls.get("dc_comanda", { mesa: "", nota: "", items: [] }), kTab: "comandas", kFiltro: "activas", pedidos: [] };
+const byId = id => DATA.productos.find(p => p.id === id);
+const cat = id => DATA.categorias.find(c => c.id === id);
+const prodsDe = (c, s) => DATA.productos.filter(p => p.categoria === c && (!s || p.seccion === s)).sort((a, b) => (a.orden || 0) - (b.orden || 0));
+const oscuro = c => c === "cocteles";
+const fondo = c => (cat(c) || {}).fondo || "#f1e4d3";
+const tagHTML = p => {
+  if (!p.etiqueta) return "";
+  const k = p.etiqueta === "Café negro" ? "negro" : p.etiqueta === "+18" ? "mas18" : p.etiqueta === "Nuevo" ? "nuevo" : "";
+  return `<span class="tag ${k}">${esc(p.etiqueta)}</span>`;
+};
+const media = (p, grande) => {
+  const dark = oscuro(p.categoria);
+  const lin = DC_LINEAS(dark ? "#c9a24a" : "#9f1014", dark ? .35 : .14);
+  if (p.foto && /^(img\/|https:\/\/)/.test(p.foto)) return `<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy">`;
+  return lin + DC_ARTE(p.arte, dark);
+};
+
+/* ---------------- BACKENDS ----------------
+   supabase → producción (hosting propio)
+   artifact → base de datos de la página publicada en claude.ai
+   local    → demostración en este dispositivo                       */
+const API = { tipo: "local", listo: false };
+const LOCAL = {
+  tipo: "local",
+  _emit() { window.dispatchEvent(new Event("dc-local")); },
+  watchAgotados(cb) { const f = () => cb(ls.get("dc_agotados", [])); f(); window.addEventListener("storage", f); window.addEventListener("dc-local", f); },
+  async setAgotado(id, ag) { const s = new Set(ls.get("dc_agotados", [])); ag ? s.add(id) : s.delete(id); ls.set("dc_agotados", [...s]); this._emit(); },
+  async enviarPedido(p) { const l = ls.get("dc_pedidos", null) || ejemplos(); l.unshift({ ...p, id: "p" + Date.now() }); ls.set("dc_pedidos", l.slice(0, 80)); this._emit(); },
+  watchPedidos(cb) { const f = () => cb(ls.get("dc_pedidos", null) || ejemplos()); f(); window.addEventListener("storage", f); window.addEventListener("dc-local", f); },
+  async actualizarPedido(id, patch) { const l = ls.get("dc_pedidos", null) || ejemplos(); const i = l.findIndex(x => x.id === id); if (i >= 0) l[i] = { ...l[i], ...patch }; ls.set("dc_pedidos", l); this._emit(); },
+};
+function ejemplos() {
+  const t = Date.now();
+  return [
+    { id: "ej1", ejemplo: true, mesa: "4", estado: "nueva", creado: t - 3 * 60e3, nota: "Una torta vasca con arequipe", items: [{ id: "americano", nombre: "Americano", cant: 2, intensidad: "alto", precio: 7500 }, { id: "torta-vasca", nombre: "Torta vasca", cant: 1, precio: 10500 }], total: 25500 },
+    { id: "ej2", ejemplo: true, mesa: "2", estado: "preparando", creado: t - 9 * 60e3, nota: "", items: [{ id: "cappuccino", nombre: "Cappuccino", cant: 1, precio: 9800 }, { id: "waffle-pandebono", nombre: "Waffle de pandebono", cant: 1, precio: 15900 }, { id: "v60", nombre: "V60", cant: 1, intensidad: "bajo", precio: 9200 }], total: 34900 },
+  ];
+}
+function makeArtifactDB(db) {
+  return {
+    tipo: "artifact",
+    watchAgotados(cb) { db.doc("estado/agotados").onSnapshot(s => cb((s.exists && s.data().ids) || []), () => cb([])); },
+    async setAgotado(id, ag) { const s = new Set(AGOTADOS); ag ? s.add(id) : s.delete(id); await db.doc("estado/agotados").set({ ids: [...s], actualizado: Date.now() }); },
+    async enviarPedido(p) { await db.collection("pedidos").add(p); },
+    watchPedidos(cb, err) { db.collection("pedidos").orderBy("creado", "desc").limit(120).onSnapshot(s => cb(s.docs.map(d => ({ id: d.id, ...d.data() }))), err); },
+    async actualizarPedido(id, patch) { await db.doc("pedidos/" + id).update(patch); },
+  };
+}
+function makeSupabase(sb) {
+  const poll = (fn, ms) => { fn(); return setInterval(fn, ms); };
+  return {
+    tipo: "supabase",
+    watchAgotados(cb) { poll(async () => { const { data } = await sb.from("productos").select("id,disponible"); if (data) cb(data.filter(r => r.disponible === false).map(r => r.id)); }, 20000); },
+    async setAgotado(id, ag) { const { error } = await sb.from("productos").update({ disponible: !ag, actualizado: new Date().toISOString() }).eq("id", id); if (error) throw error; },
+    async enviarPedido(p) { const { error } = await sb.from("pedidos").insert({ mesa: p.mesa, items: p.items, nota: p.nota, total: p.total, estado: "nueva" }); if (error) throw error; },
+    watchPedidos(cb, err) {
+      const desde = new Date(Date.now() - 18 * 3600e3).toISOString();
+      poll(async () => { const { data, error } = await sb.from("pedidos").select("*").gte("creado", desde).order("creado", { ascending: false }).limit(150); if (error) return err && err(error); cb(data.map(r => ({ ...r, creado: new Date(r.creado).getTime() }))); }, 5000);
+    },
+    async actualizarPedido(id, patch) { const { error } = await sb.from("pedidos").update({ ...patch, actualizado: new Date().toISOString() }).eq("id", id); if (error) throw error; },
+  };
+}
+function cargarScript(src) { return new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+async function iniciarBackend() {
+  if (CONFIG.supabaseUrl && CONFIG.supabaseAnonKey) {
+    try {
+      await cargarScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js");
+      const sb = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey);
+      const [{ data: cats }, { data: prods }] = await Promise.all([sb.from("categorias").select("*").order("orden"), sb.from("productos").select("*").order("orden")]);
+      if (cats && cats.length && prods && prods.length) { DATA = { categorias: cats, productos: prods }; }
+      Object.assign(API, makeSupabase(sb), { listo: true });
+      return;
+    } catch (e) { console.warn("Supabase no disponible, uso datos locales", e); }
+  }
+  let db = null;
+  try { if (window.claude && window.claude.use) db = await window.claude.use("db"); } catch {}
+  Object.assign(API, db ? makeArtifactDB(db) : LOCAL, { listo: true });
+}
+
+/* ---------------- VISTAS CLIENTE ---------------- */
+function ir(v) {
+  document.querySelectorAll(".view").forEach(x => x.classList.toggle("on", x.id === "v-" + v));
+  window.scrollTo(0, 0);
+  pintarFab();
+}
+function pintarInicio() {
+  $("#hero-lineas").innerHTML = DC_LINEAS("#c9a24a", .5);
+  $("#pill-mesero").hidden = modo() !== "mesero";
+  $("#segs").innerHTML = DATA.categorias.slice().sort((a, b) => a.orden - b.orden).map(c => {
+    const n = prodsDe(c.id).length, dark = oscuro(c.id);
+    const m = c.foto ? `<img src="${esc(c.foto)}" alt="">` : DC_ARTE(c.arte, dark);
+    return `<button class="seg ${dark ? "oscuro" : ""}" data-cat="${esc(c.id)}" style="background:${esc(c.fondo)}">
+      ${c.foto ? "" : DC_LINEAS(dark ? "#c9a24a" : "#9f1014", dark ? .4 : .16)}
+      <div class="txt"><span class="cuenta">${n} productos</span><h2>${esc(c.nombre)}</h2><span class="subs">${(c.secciones || []).map(esc).join(" · ")}</span><span class="ir"><span>→</span> Ver carta</span></div>
+      <div class="media"><div class="arco">${m}</div></div></button>`;
+  }).join("");
+}
+function card(p) {
+  return `<button class="card ${AGOTADOS.has(p.id) ? "agotado" : ""}" data-prod="${esc(p.id)}">
+    <div class="tile" style="background:${esc(fondo(p.categoria))}">${tagHTML(p)}${media(p)}</div>
+    <h4>${esc(p.nombre)}</h4><span class="d">${esc(p.descripcion)}</span><span class="price">${pesos(p.precio)}</span></button>`;
+}
+function pintarCat() {
+  const c = cat(st.cat); if (!c) return;
+  $("#cat-titulo").textContent = c.nombre;
+  const secs = c.secciones || [...new Set(prodsDe(c.id).map(p => p.seccion))];
+  $("#cat-chips").innerHTML = secs.map((s, i) => `<button class="chip ${i ? "" : "on"}" role="tab" data-sec="${i}">${esc(s)}</button>`).join("");
+  $("#cat-cuerpo").innerHTML = `<div class="cat-intro"><span class="eyebrow">Nuestra carta</span><h2>${esc(c.nombre)}</h2><p>${esc(c.lema || "")}</p></div>` +
+    secs.map((s, i) => { const ps = prodsDe(c.id, s); return ps.length ? `<section class="seccion" id="sec-${i}"><h3>${esc(s)} <small>${ps.length}</small></h3><div class="grid">${ps.map(card).join("")}</div></section>` : ""; }).join("") +
+    (c.id === "cocteles" ? `<p class="nota-legal">El consumo excesivo de alcohol es perjudicial para la salud. Prohibido el expendio de bebidas alcohólicas a menores de edad.</p>` : "");
+}
+function pintarDet() {
+  const p = byId(st.prod); if (!p) return;
+  const c = cat(p.categoria) || {};
+  const ag = AGOTADOS.has(p.id);
+  const ints = p.intensidad ? `<div class="bloque"><h5>¿Cómo lo quieres?</h5><div class="intens" role="group" aria-label="Intensidad del café">${Object.entries(INT).map(([k, v]) =>
+    `<button class="int-op" data-int="${k}" aria-pressed="${st.intens === k}"><span class="granos">${[1, 2, 3].map(g => `<i class="${g <= v.g ? "on" : ""}"></i>`).join("")}</span><b>${v.t}</b><span>${v.d}</span></button>`).join("")}</div></div>` : "";
+  const car = (p.caracteristicas || []).length ? `<div class="bloque"><h5>Características</h5><dl class="carac">${p.caracteristicas.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div>` : "";
+  const mar = (p.marida || []).map(byId).filter(Boolean);
+  const marH = mar.length ? `<div class="bloque"><h5>${p.categoria === "tortas" ? "Va muy bien con" : "Acompáñalo con"}</h5><div class="mini-row">${mar.map(m => `<button class="mini" data-prod="${esc(m.id)}"><div class="tile" style="background:${esc(fondo(m.categoria))}">${media(m)}</div><b>${esc(m.nombre)}</b><span class="price">${pesos(m.precio)}</span></button>`).join("")}</div></div>` : "";
+  $("#det").innerHTML = `
+    <div class="det-media" style="background:${esc(fondo(p.categoria))}"><button class="btn-c" data-atras aria-label="Volver">←</button>${tagHTML(p)}${media(p, true)}${p.foto && p.foto_provisional ? `<span class="ref">Foto de referencia</span>` : ""}</div>
+    <div class="det-body">
+      <div class="det-head"><span class="eyebrow">${esc(c.nombre || "")} · ${esc(p.seccion)}</span><h2>${esc(p.nombre)}</h2><p>${esc(p.descripcion)}</p></div>
+      <div class="det-precio"><span class="price">${pesos(p.precio)}</span><small>${ag ? "<b style='color:var(--red)'>Agotado por hoy</b>" : "Impuesto al consumo incluido"}</small></div>
+      ${ints}
+      ${p.detalle ? `<p class="det-txt">${esc(p.detalle)}</p>` : ""}
+      ${car}${marH}
+      ${p.categoria === "cocteles" && p.etiqueta === "+18" ? `<p class="nota-legal">Bebida con alcohol. Solo para mayores de 18 años.</p>` : ""}
+    </div>`;
+  pintarBarra();
+}
+function pintarBarra() {
+  const p = byId(st.prod); let b = $("#barra");
+  if (!p || !$("#v-det").classList.contains("on")) { if (b) b.remove(); return; }
+  if (!b) { b = document.createElement("div"); b.id = "barra"; b.className = "barra"; document.body.appendChild(b); }
+  const ag = AGOTADOS.has(p.id);
+  const pedido = p.nombre + (p.intensidad ? `, intensidad ${INT[st.intens].f}` : "");
+  if (modo() === "mesero") {
+    b.innerHTML = `<div class="wrap"><div class="stepper"><button data-cant="-1" aria-label="Menos">−</button><output>${st.cant}</output><button data-cant="1" aria-label="Más">+</button></div>
+      <button class="btn rojo" style="flex:1" data-agregar ${ag ? "disabled" : ""}>${ag ? "Agotado" : "Agregar · " + pesos(p.precio * st.cant)}</button></div>`;
+  } else {
+    b.innerHTML = `<div class="wrap"><div class="tot"><span class="price">${pesos(p.precio)}</span><small>${ag ? "Agotado" : "por unidad"}</small></div>
+      <div class="pedir" aria-live="polite"><small>${ag ? "Hoy no disponible" : "Dile a tu mesero"}</small><b>${esc(pedido)}</b></div></div>`;
+  }
+}
+
+/* ---------------- COMANDA (MESERO) ---------------- */
+const guardarComanda = () => ls.set("dc_comanda", st.comanda);
+const totalComanda = () => st.comanda.items.reduce((s, i) => s + i.precio * i.cant, 0);
+function pintarFab() {
+  let f = $("#fab");
+  const n = st.comanda.items.reduce((s, i) => s + i.cant, 0);
+  const ver = modo() === "mesero" && n > 0 && !$("#v-det").classList.contains("on") && !$("#v-cocina").classList.contains("on");
+  if (!ver) { if (f) f.remove(); return; }
+  if (!f) { f = document.createElement("div"); f.id = "fab"; f.className = "fab"; document.body.appendChild(f); }
+  f.innerHTML = `<div class="wrap"><button data-ver-comanda><span>Comanda${st.comanda.mesa ? " · Mesa " + esc(st.comanda.mesa) : ""} · ${n} ${n === 1 ? "producto" : "productos"}</span><span class="price">${pesos(totalComanda())} ›</span></button></div>`;
+}
+function abrirComanda() {
+  const c = st.comanda;
+  $("#capa").innerHTML = `<div class="velo" data-cerrar></div><div class="sheet" role="dialog" aria-label="Comanda"><div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3>Comanda</h3><button class="btn-c" data-cerrar aria-label="Cerrar">✕</button></div>
+    <div class="campo" style="display:grid;gap:8px"><b style="font-size:13.5px">Mesa</b><div class="mesas">${Array.from({ length: 12 }, (_, i) => String(i + 1)).map(m => `<button data-mesa="${m}" aria-pressed="${c.mesa === m}">${m}</button>`).join("")}<button data-mesa="Barra" aria-pressed="${c.mesa === "Barra"}" style="padding:0 12px">Barra</button><button data-mesa="Llevar" aria-pressed="${c.mesa === "Llevar"}" style="padding:0 12px">Llevar</button></div></div>
+    <div>${c.items.map((it, i) => `<div class="fila"><div class="n"><b>${esc(it.nombre)}</b><small>${it.intensidad ? "Intensidad " + INT[it.intensidad].f + " · " : ""}${pesos(it.precio)}</small></div>
+      <div class="stepper"><button data-it="${i}" data-d="-1" aria-label="Menos">−</button><output>${it.cant}</output><button data-it="${i}" data-d="1" aria-label="Más">+</button></div></div>`).join("") || `<p style="color:var(--muted)">Todavía no hay productos. Abre un producto y toca Agregar.</p>`}</div>
+    <label class="campo" for="c-nota">Nota para cocina<textarea id="c-nota" rows="2" placeholder="Ej: torta vasca con arequipe, sin azúcar">${esc(c.nota)}</textarea></label>
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><span>Total</span><span class="price" style="font-size:24px">${pesos(totalComanda())}</span></div>
+    <button class="btn rojo" data-enviar ${c.items.length && c.mesa ? "" : "disabled"}>${c.mesa ? "Enviar a cocina · Mesa " + esc(c.mesa) : "Elige la mesa para enviar"}</button>
+    ${API.tipo === "local" ? `<p style="font-size:12px;color:var(--muted);margin:0">Modo demostración: las comandas se guardan solo en este dispositivo hasta conectar la base de datos.</p>` : ""}
+  </div></div>`;
+}
+function cerrarCapa() { $("#capa").innerHTML = ""; }
+let toastT;
+function toast(t) { let el = $("#toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; el.className = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); } el.textContent = t; clearTimeout(toastT); toastT = setTimeout(() => el.remove(), 2600); }
+
+/* ---------------- COCINA ---------------- */
+const ESTADOS = { nueva: { t: "Nueva", sig: "preparando", btn: "Empezar" }, preparando: { t: "En preparación", sig: "lista", btn: "Marcar lista" }, lista: { t: "Lista", sig: "entregada", btn: "Entregada" }, entregada: { t: "Entregada" } };
+function haceMin(t) { const m = Math.max(0, Math.round((Date.now() - t) / 60e3)); return m < 1 ? "ahora" : m < 60 ? `hace ${m} min` : `hace ${Math.floor(m / 60)} h ${m % 60} min`; }
+function pintarCocina() {
+  $("#k-con").textContent = { supabase: "Conectado · Supabase", artifact: "Conectado · en vivo", local: "Demostración · este dispositivo" }[API.tipo] || "Conectando…";
+  $("#k-con").className = "estado-con" + (API.tipo !== "local" ? " ok" : "");
+  $("#k-aviso").innerHTML = API.tipo === "local" ? `<div class="aviso"><b>Modo demostración.</b> Estas comandas son de ejemplo y viven solo en este dispositivo. Al conectar Supabase, la cocina recibe en vivo lo que envían los meseros.</div>` : "";
+  document.querySelectorAll("[data-ktab]").forEach(b => b.setAttribute("aria-selected", b.dataset.ktab === st.kTab));
+  $("#k-comandas").hidden = st.kTab !== "comandas"; $("#k-disp").hidden = st.kTab !== "disp";
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  const ps = st.pedidos.filter(p => p.ejemplo || p.creado >= hoy.getTime() - 6 * 3600e3);
+  const cnt = k => ps.filter(p => p.estado === k).length;
+  const F = [["activas", "Activas", cnt("nueva") + cnt("preparando") + cnt("lista")], ["nueva", "Nuevas", cnt("nueva")], ["preparando", "En preparación", cnt("preparando")], ["lista", "Listas", cnt("lista")], ["entregada", "Entregadas", cnt("entregada")]];
+  $("#k-filtros").innerHTML = F.map(([k, t, n]) => `<button data-kf="${k}" aria-pressed="${st.kFiltro === k}">${t}${n ? `<i>${n}</i>` : ""}</button>`).join("");
+  const vis = ps.filter(p => st.kFiltro === "activas" ? p.estado !== "entregada" : p.estado === st.kFiltro).sort((a, b) => a.creado - b.creado);
+  $("#k-lista").innerHTML = vis.length ? vis.map(p => {
+    const e = ESTADOS[p.estado] || ESTADOS.nueva; const min = (Date.now() - p.creado) / 60e3;
+    return `<article class="cmd ${esc(p.estado)}"><header><div class="mesa"><small>${esc(e.t)}</small>${/^\d+$/.test(p.mesa) ? "Mesa " : ""}${esc(p.mesa)}</div>
+      <div class="hora"><b class="${min > 12 && p.estado !== "entregada" ? "tarde" : ""}">${haceMin(p.creado)}</b>${new Date(p.creado).toLocaleTimeString("es-CO", { hour: "numeric", minute: "2-digit" })}</div></header>
+      <ul>${(p.items || []).map(i => `<li><span class="q">${esc(i.cant)}×</span><span class="nom">${esc(i.nombre)}</span>${i.intensidad ? `<span class="int-badge ${esc(i.intensidad)}">${esc((INT[i.intensidad] || {}).t || i.intensidad).toUpperCase()}</span>` : ""}</li>`).join("")}</ul>
+      ${p.nota ? `<p class="nota">📝 ${esc(p.nota)}</p>` : ""}
+      ${p.ejemplo ? `<div class="ej">Comanda de ejemplo</div>` : ""}
+      ${e.sig ? `<footer><button class="btn ${p.estado === "nueva" ? "rojo" : ""}" data-avanza="${esc(p.id)}" data-sig="${e.sig}">${e.btn}</button><span class="price" style="color:var(--muted)">${pesos(p.total)}</span></footer>` : `<footer><span style="color:var(--muted)">Entregada</span><span class="price" style="margin-left:auto;color:var(--muted)">${pesos(p.total)}</span></footer>`}
+    </article>`;
+  }).join("") : `<div class="vacio"><b>${st.kFiltro === "entregada" ? "Aún no hay comandas entregadas" : "Sin comandas pendientes"}</b><span>Cuando un mesero envíe un pedido desde la carta, aparecerá aquí con la mesa, los productos y la intensidad del café.</span></div>`;
+  $("#k-disp").innerHTML = `<p style="margin:0 0 14px;color:var(--muted)">Apaga un producto cuando se acabe: en la carta de los clientes aparece como <b>Agotado</b>.</p>` +
+    DATA.categorias.map(c => `<div class="disp-grupo"><h3>${esc(c.nombre)}</h3><div class="disp">${prodsDe(c.id).map(p => `<div class="disp-item"><div class="tile" style="background:${esc(fondo(p.categoria))};aspect-ratio:1">${media(p)}</div><div class="n">${esc(p.nombre)}<small>${AGOTADOS.has(p.id) ? "Agotado" : "Disponible"}</small></div><button class="sw" role="switch" aria-checked="${!AGOTADOS.has(p.id)}" aria-label="${esc(p.nombre)} disponible" data-sw="${esc(p.id)}"></button></div>`).join("")}</div></div>`).join("");
+}
+
+/* ---------------- EVENTOS ---------------- */
+document.addEventListener("click", async e => {
+  const t = e.target.closest("button,[data-cerrar]"); if (!t) return;
+  const d = t.dataset;
+  if (d.cat) { st.cat = d.cat; pintarCat(); ir("cat"); }
+  else if (d.volver !== undefined) { ir("inicio"); }
+  else if (d.prod) { const p = byId(d.prod); st.prod = d.prod; st.intens = "medio"; st.cant = 1; st.desde = $("#v-det").classList.contains("on") ? "det" : "cat"; if (!st.cat) st.cat = p.categoria; ir("det"); pintarDet(); }
+  else if (d.atras !== undefined) { const p = byId(st.prod); st.cat = p ? p.categoria : st.cat; pintarCat(); ir("cat"); }
+  else if (d.sec !== undefined) { document.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === t)); const el = $("#sec-" + d.sec); if (el) el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
+  else if (d.int) { st.intens = d.int; document.querySelectorAll(".int-op").forEach(b => b.setAttribute("aria-pressed", b.dataset.int === d.int)); pintarBarra(); }
+  else if (d.cant) { st.cant = Math.max(1, Math.min(20, st.cant + Number(d.cant))); pintarBarra(); }
+  else if (d.agregar !== undefined) {
+    const p = byId(st.prod); const it = { id: p.id, nombre: p.nombre, precio: p.precio, intensidad: p.intensidad ? st.intens : null, cant: st.cant };
+    const ex = st.comanda.items.find(i => i.id === it.id && i.intensidad === it.intensidad); ex ? ex.cant += it.cant : st.comanda.items.push(it);
+    guardarComanda(); toast(`${it.cant} × ${p.nombre} agregado a la comanda`); st.cat = p.categoria; pintarCat(); ir("cat");
+  }
+  else if (d.verComanda !== undefined) abrirComanda();
+  else if (d.cerrar !== undefined) cerrarCapa();
+  else if (d.mesa) { st.comanda.mesa = d.mesa; st.comanda.nota = ($("#c-nota") || {}).value ?? st.comanda.nota; guardarComanda(); abrirComanda(); pintarFab(); }
+  else if (d.it !== undefined) { const it = st.comanda.items[+d.it]; it.cant += Number(d.d); if (it.cant <= 0) st.comanda.items.splice(+d.it, 1); st.comanda.nota = ($("#c-nota") || {}).value ?? st.comanda.nota; guardarComanda(); abrirComanda(); pintarFab(); }
+  else if (d.enviar !== undefined) {
+    const c = st.comanda; c.nota = ($("#c-nota") || {}).value || "";
+    const ped = { mesa: c.mesa, nota: c.nota.slice(0, 300), items: c.items.map(i => ({ id: i.id, nombre: i.nombre, cant: i.cant, precio: i.precio, ...(i.intensidad ? { intensidad: i.intensidad } : {}) })), total: totalComanda(), estado: "nueva", creado: Date.now() };
+    t.disabled = true; t.textContent = "Enviando…";
+    try { await API.enviarPedido(ped); const m = c.mesa; st.comanda = { mesa: "", nota: "", items: [] }; guardarComanda(); cerrarCapa(); pintarFab(); toast(`Comanda enviada a cocina · ${/^\d+$/.test(m) ? "Mesa " : ""}${m}`); }
+    catch (err) { t.disabled = false; t.textContent = "Reintentar envío"; toast("No se pudo enviar. Revisa la conexión e inténtalo de nuevo."); }
+  }
+  else if (d.ktab) { st.kTab = d.ktab; pintarCocina(); }
+  else if (d.kf) { st.kFiltro = d.kf; pintarCocina(); }
+  else if (d.avanza) { t.disabled = true; try { await API.actualizarPedido(d.avanza, { estado: d.sig }); } catch { toast("No se pudo actualizar la comanda."); t.disabled = false; } }
+  else if (d.sw) { const ag = !AGOTADOS.has(d.sw); try { await API.setAgotado(d.sw, ag); if (API.tipo !== "artifact") { ag ? AGOTADOS.add(d.sw) : AGOTADOS.delete(d.sw); pintarCocina(); } } catch { toast("No se pudo cambiar la disponibilidad."); } }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") cerrarCapa(); });
+
+function arrancar() {
+  if (modo() === "cocina") { ir("cocina"); pintarCocina(); }
+  else { pintarInicio(); if (!document.querySelector(".view.on") || $("#v-cocina").classList.contains("on")) ir("inicio"); }
+  pintarFab();
+}
+window.addEventListener("hashchange", () => { pintarInicio(); arrancar(); });
+pintarInicio(); arrancar();
+let pedidosOn = false;
+iniciarBackend().then(() => {
+  pintarInicio(); if ($("#v-cat").classList.contains("on")) pintarCat();
+  API.watchAgotados(ids => { AGOTADOS = new Set(ids); if ($("#v-cat").classList.contains("on")) pintarCat(); if ($("#v-det").classList.contains("on")) pintarDet(); if (modo() === "cocina") pintarCocina(); });
+  const verPedidos = () => { if (pedidosOn || modo() !== "cocina") return; pedidosOn = true; API.watchPedidos(l => { st.pedidos = l; pintarCocina(); }, () => { $("#k-con").textContent = "Sin permiso para ver comandas"; }); };
+  verPedidos(); window.addEventListener("hashchange", verPedidos);
+  if (modo() === "cocina") pintarCocina();
+});
+setInterval(() => { if (modo() === "cocina" && st.kTab === "comandas") pintarCocina(); }, 30000);
+</script>
+
+</body>
+</html>
