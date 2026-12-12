@@ -159,6 +159,49 @@ let S;
 try { S = JSON.parse(localStorage.getItem(LS)) } catch(e) {}
 if (!S || !S.cuentas) S = { mesero:"", precios:{}, extras:[], cuentas:[], ventas:[], anuladas:[], inicio:Date.now(), historial:[] };
 S.precios = S.precios||{}; S.extras = S.extras||[]; S.historial = S.historial||[]; S.anuladas = S.anuladas||[];
+S.cola = S.cola||[]; S.sync = S.sync||{};
+/* ===== Respaldo en Google Sheet ===== */
+const RESPALDO_URL = "https://script.google.com/macros/s/AKfycbyjQ4qOAeClny9PQ1d2TQ-DHgO_LqOra_14TMRs1dxwAsX-ksxIEZhUW1uorBKraEgV/exec";            // URL de la aplicación web de Apps Script (Implementar > URL)
+const RESPALDO_CLAVE = "dc-cafeteria-2026";
+const urlRespaldo = () => (S.sheetUrl || RESPALDO_URL || "").trim();
+const claveVenta = v => v.id + "-" + v.cerrada;
+const compactar = v => ({ nombre:v.nombre, mesero:v.mesero||"", metodo:v.metodo||"", total:v.total||0, propina:v.propina||0, cerrada:v.cerrada, motivo:v.motivo||"",
+  items:(v.items||[]).map(i => ({ nombre:i.nombre, nota:i.nota||"", cant:i.cant, precio:i.precio })) });
+const opVenta = (v, estado) => ({ op:"venta", key:claveVenta(v), estado, v:compactar(v) });
+function encolar(op) { S.cola.push(op); try { localStorage.setItem(LS, JSON.stringify(S)) } catch(e) {} setTimeout(sincronizar, 400); }
+if (!S.respaldoInicial) {   // primera vez con respaldo: sube también lo que ya está en el teléfono
+  S.historial.forEach(d => { (d.ventas||[]).forEach(v => S.cola.push(opVenta(v,"Cobrada"))); (d.anuladas||[]).forEach(v => S.cola.push(opVenta(v,"Anulada"))); });
+  S.ventas.forEach(v => S.cola.push(opVenta(v,"Cobrada"))); S.anuladas.forEach(v => S.cola.push(opVenta(v,"Anulada")));
+  S.respaldoInicial = Date.now();
+  try { localStorage.setItem(LS, JSON.stringify(S)) } catch(e) {}
+}
+let enviando = false;
+async function sincronizar(manual) {
+  const url = urlRespaldo();
+  if (!url) { if (manual) toast("Falta el enlace del respaldo (Ajustes)"); return; }
+  if (enviando || !S.cola.length) { if (manual && !S.cola.length) toast("Todo está respaldado"); return; }
+  if (!navigator.onLine) { if (manual) toast("Sin internet: se enviará al volver la conexión"); return; }
+  enviando = true;
+  const lote = S.cola.slice(0, 80);
+  try {
+    const r = await fetch(url, { method:"POST", body: JSON.stringify({ fuente:"comandera", clave:RESPALDO_CLAVE, ops:lote }) });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || "Respuesta no válida");
+    S.cola = S.cola.slice(lote.length); S.sync = { ok:Date.now() };
+  } catch(e) { S.sync = { ...S.sync, err:String(e.message||e), errEn:Date.now() }; }
+  enviando = false;
+  try { localStorage.setItem(LS, JSON.stringify(S)) } catch(e) {}
+  if (vista === "dia") pintarDia();
+  if (!S.sync.err || S.sync.ok > (S.sync.errEn||0)) { if (S.cola.length) setTimeout(sincronizar, 300); else if (manual) toast("Respaldo al día"); }
+  else if (manual) toast("No se pudo enviar. Se reintenta solo.");
+}
+function estadoRespaldo() {
+  if (!urlRespaldo()) return `<p class="nota"><b>Respaldo en Google Sheet:</b> sin configurar.</p>`;
+  const pend = S.cola.length;
+  const falla = S.sync.err && (S.sync.errEn||0) > (S.sync.ok||0);
+  const txt = pend ? `${pend} registro(s) por enviar${falla ? " · último intento falló, se reintenta solo" : ""}` : `al día${S.sync.ok ? " · " + new Date(S.sync.ok).toLocaleString("es-CO",{dateStyle:"short",timeStyle:"short"}) : ""}`;
+  return `<p class="nota" style="${pend && falla ? "color:var(--rojo)" : ""}"><b>Respaldo en Google Sheet:</b> ${txt}</p>${pend ? `<button class="big sec" id="r-sync">Enviar al respaldo ahora</button>` : ""}`;
+}
 const guardar = () => { try { localStorage.setItem(LS, JSON.stringify(S)) } catch(e) { alert("No se pudo guardar en el teléfono: " + e.message) } pintarBase(); };
 const productos = () => CARTA.map(p => ({...p, precio: S.precios[p.id] ?? p.precio})).concat(S.extras.map(e => ({...e, cat:"otro"})));
 const prod = id => productos().find(p => p.id === id);
@@ -318,7 +361,7 @@ $("#b-menu").onclick = () => {
     h.querySelector("#m-anu").onclick = () => {
       if (!confirm("¿Anular la cuenta de " + c.nombre + "? No se sumará a las ventas.")) return;
       const motivo = c.items.length ? (prompt("Motivo de la anulación (opcional):") || "") : "";
-      if (c.items.length) S.anuladas.push({...c, cerrada:Date.now(), total:totalC(c), motivo, mesero:S.mesero});
+      if (c.items.length) { const a = {...c, cerrada:Date.now(), total:totalC(c), motivo, mesero:S.mesero}; S.anuladas.push(a); encolar(opVenta(a, "Anulada")); }
       S.cuentas = S.cuentas.filter(x => x !== c); guardar(); cerrarHoja(); ir("home"); toast("Cuenta anulada"); };
   });
 };
@@ -395,7 +438,7 @@ $("#b-cobrar").onclick = () => {
     h.querySelector("#k-ok").onclick = () => {
       if (metodo === "Efectivo" && recibido && recibido < total()) { toast("El efectivo recibido no alcanza"); return; }
       const v = { ...c, cerrada: Date.now(), subtotal: sub, propina: propina(), total: sub, metodo, recibido: metodo==="Efectivo" ? recibido : 0, mesero: S.mesero };
-      S.ventas.push(v); S.cuentas = S.cuentas.filter(x => x !== c); guardar(); cerrarHoja();
+      S.ventas.push(v); S.cuentas = S.cuentas.filter(x => x !== c); guardar(); cerrarHoja(); encolar(opVenta(v, "Cobrada"));
       const vueltas = metodo==="Efectivo" && recibido ? recibido - total() : 0;
       ir("home"); toast("Cobrado " + cop(total()) + (vueltas ? " · vueltas " + cop(vueltas) : ""));
     };
@@ -429,16 +472,18 @@ function pintarDia() {
     <button class="big sec" id="r-wa">Compartir resumen (WhatsApp)</button><div style="height:8px"></div>
     <button class="big sec" id="r-csv">Descargar detalle (Excel / CSV)</button><div style="height:8px"></div>
     <button class="big" id="r-cierre">Cerrar el día</button>
-    <p class="nota">Los datos se guardan solo en este teléfono. Al cerrar el día se descarga el detalle y el resumen queda en el historial; el contador vuelve a cero.</p>
+    <p class="nota">Al cerrar el día se descarga el detalle y el resumen queda en el historial; el contador vuelve a cero. Cada cuenta cobrada se envía sola al Google Sheet cuando hay internet.</p>
+    ${estadoRespaldo()}
     ${S.historial.length ? `<h3>Días anteriores</h3><table>${S.historial.slice().reverse().map((d,k) => `<tr><td>${esc(d.etiqueta)}<br><small>${d.r.cuentas} cuentas · propinas ${cop(d.r.propinas)}</small><br><button class="mini" data-hcsv="${S.historial.length-1-k}">Descargar</button></td><td class="r">${cop(d.r.total)}</td></tr>`).join("")}</table>` : ""}`;
   $("#r-wa").onclick = () => compartir(textoResumen(S.ventas, S.anuladas, etiquetaDia()));
   $("#r-csv").onclick = () => descargarCSV(S.ventas, S.anuladas, etiquetaDia());
   $("#r-cierre").onclick = cerrarDia;
+  const rs = $("#r-sync"); if (rs) rs.onclick = () => sincronizar(true);
 }
 $("#r-cuerpo").onclick = e => {
   const b = e.target.closest("[data-reab]");
   if (b) { const v = S.ventas.find(x => x.id === b.dataset.reab); if (!v || !confirm("¿Reabrir la cuenta de " + v.nombre + "? Se resta de las ventas.")) return;
-    S.ventas = S.ventas.filter(x => x !== v); S.cuentas.push({ id:v.id, nombre:nombreLibre(v.nombre), abierta:v.abierta, items:v.items }); guardar(); tab="pedido"; ir("cuenta", v.id); return; }
+    S.ventas = S.ventas.filter(x => x !== v); encolar({ op:"borrar", key:claveVenta(v) }); S.cuentas.push({ id:v.id, nombre:nombreLibre(v.nombre), abierta:v.abierta, items:v.items }); guardar(); tab="pedido"; ir("cuenta", v.id); return; }
   const h = e.target.closest("[data-hcsv]");
   if (h) { const d = S.historial[+h.dataset.hcsv]; descargarCSV(d.ventas, d.anuladas, d.etiqueta); }
 };
@@ -473,6 +518,7 @@ function cerrarDia() {
 /* ===== Ajustes: mesero y precios ===== */
 $("#b-ajustes").onclick = () => {
   hoja(`<h2>Ajustes</h2><label class="campo"><span>Nombre del mesero en este teléfono</span><input id="a-mes" value="${esc(S.mesero)}" placeholder="Ej.: Sergio" autocomplete="off"></label>
+    <label class="campo"><span>Enlace del respaldo en Google Sheet</span><input id="a-url" value="${esc(S.sheetUrl||"")}" placeholder="${RESPALDO_URL ? "Usando el enlace de la cafetería" : "https://script.google.com/macros/s/…/exec"}" autocomplete="off" inputmode="url"></label>
     <h3>Precios</h3><p class="nota" style="margin-top:0">Cambia un precio si es necesario. Aplica a lo que se agregue desde ahora.</p>
     ${productos().map(p => `<div class="precio-lin"><span>${esc(p.nombre)}${p.cat==="otro"?` <button class="mini" data-del="${p.id}">Quitar</button>`:""}</span><input inputmode="numeric" data-pr="${p.id}" value="${cop(p.precio)}"></div>`).join("")}
     <div style="height:12px"></div><button class="big" id="a-ok">Guardar</button><button class="link" id="a-rest">Restaurar precios de la carta</button>`, h => {
@@ -480,6 +526,7 @@ $("#b-ajustes").onclick = () => {
     h.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { S.extras = S.extras.filter(x => x.id !== b.dataset.del); b.closest(".precio-lin").remove(); });
     h.querySelector("#a-ok").onclick = () => {
       S.mesero = h.querySelector("#a-mes").value.trim();
+      S.sheetUrl = h.querySelector("#a-url").value.trim(); setTimeout(sincronizar, 300);
       h.querySelectorAll("[data-pr]").forEach(i => { const v = numero(i.value), id = i.dataset.pr; if (!v) return;
         const ex = S.extras.find(x => x.id === id); if (ex) ex.precio = v;
         else { const base = CARTA.find(c => c.id === id); if (base && v !== base.precio) S.precios[id] = v; else delete S.precios[id]; } });
@@ -490,6 +537,7 @@ $("#b-ajustes").onclick = () => {
 
 /* ===== Arranque ===== */
 pintar();
+sincronizar(); window.addEventListener("online", () => sincronizar()); setInterval(sincronizar, 60000);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
