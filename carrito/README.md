@@ -17,3 +17,7 @@ Todo lo que se ve en la carta sale de `carta.json`. No hay que tocar `index.html
 
 Después de guardar el cambio en la rama `main`, GitHub Pages lo publica en 1–2 minutos.
 Tip: valida el JSON (por ejemplo en jsonlint.com) antes de guardar; si el archivo queda mal escrito, la página muestra un aviso en lugar de la carta.
+
+## Diseño (dic 2026)
+La web usa el mismo diseño de la carta impresa v4: Fraunces + Poppins, fondo papel marfil, tazas vistas desde arriba (`img/t_*.webp`).
+`carta.pdf` es la carta impresa liviana para descargar; si cambian precios, hay que regenerarla junto con la carta impresa.
