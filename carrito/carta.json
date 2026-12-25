@@ -44,18 +44,19 @@
      "precio": 8000,
      "licor": false,
      "destacado": true,
-     "etiqueta": "La favorita"
+     "etiqueta": "Favorito"
     },
     {
      "id": "capuchino-baileys",
-     "nombre": "Capuchino con Baileys",
+     "nombre": "Capuchino Baileys",
      "desc": "Cremoso, con un toque de licor",
      "precio": 15000,
      "licor": true,
      "destacado": false,
      "etiqueta": ""
     }
-   ]
+   ],
+   "subtitulo": "Recién preparados"
   },
   {
    "id": "frios",
@@ -63,12 +64,12 @@
    "productos": [
     {
      "id": "granizado",
-     "nombre": "Granizado de café",
+     "nombre": "Granizado",
      "desc": "Café helado, elige tu sabor",
      "precio": 12000,
      "licor": false,
      "destacado": true,
-     "etiqueta": "Para el calor"
+     "etiqueta": "Favorito"
     },
     {
      "id": "latte-frio",
@@ -90,14 +91,15 @@
     },
     {
      "id": "soda-envenenada",
-     "nombre": "Soda envenenada con curaçao",
+     "nombre": "Envenenada",
      "desc": "Soda de café con curaçao",
      "precio": 10000,
      "licor": true,
      "destacado": false,
      "etiqueta": ""
     }
-   ]
+   ],
+   "subtitulo": "Para el calor"
   },
   {
    "id": "metodos",
@@ -106,7 +108,7 @@
     {
      "id": "v60",
      "nombre": "V60",
-     "desc": "Filtrado limpio y frutal",
+     "desc": "Filtrado limpio, notas frutales",
      "precio": null,
      "licor": false,
      "destacado": false,
@@ -121,7 +123,8 @@
      "destacado": false,
      "etiqueta": ""
     }
-   ]
+   ],
+   "subtitulo": "Preparado a mano, sin afán"
   }
  ],
  "sabores": {
@@ -144,14 +147,16 @@
     "nombre": "Waffles",
     "desc": "De pandebono, recién hechos",
     "precio": null,
-    "foto": "img/waffles.jpg"
+    "foto": "img/waffles.webp",
+    "maridaje": "Perfectos con un latte frío"
    },
    {
     "id": "tortas",
     "nombre": "Tortas",
     "desc": "La porción dulce que pide tu café",
     "precio": null,
-    "foto": "img/tortas.jpg"
+    "foto": "img/tortas.webp",
+    "maridaje": "Perfectas con un capuchino"
    }
   ]
  },
@@ -162,7 +167,7 @@
   "variedad": "Castillo",
   "precio": 38000,
   "cta": "Pide tu bolsa aquí",
-  "foto": "img/bolsa.webp",
+  "foto": "img/bolsa_foto.webp",
   "presentaciones": [
    {
     "nombre": "Libra · 454 g",
