@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carta · Café Dos Castillos</title>
+<meta name="description" content="Carta del carrito Café Dos Castillos: café de origen de Calarcá, Quindío, listo en minutos.">
+<meta name="theme-color" content="#9f1014">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Café Dos Castillos · Carta">
+<meta property="og:description" content="Café de origen, listo en minutos. Calientes, fríos, waffles, tortas y café en bolsa de Calarcá, Quindío.">
+<meta property="og:image" content="https://sergio-lopez-am.github.io/DOSCASTILLOSCAFE/carrito/img/icon.png">
+<meta property="og:url" content="https://sergio-lopez-am.github.io/DOSCASTILLOSCAFE/carrito/">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="fonts/OpenSans-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/Poppins-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:"OS";src:url(fonts/OpenSans-ExtraBold.ttf) format("truetype");font-weight:800;font-display:swap}
+@font-face{font-family:"Pop";src:url(fonts/Poppins-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Pop";src:url(fonts/Poppins-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"Pop";src:url(fonts/Poppins-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+:root{
+  --rojo:#9f1014;--rojo-osc:#7c0c0f;--esp:#2a1f13;--crema:#f6efe6;--sec:#5a4a3e;--linea:#e3d6c6;--oro:#c9a24a;
+  --h:"OS","Open Sans",system-ui,sans-serif;--t:"Pop","Poppins",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{font-family:var(--t);color:var(--esp);background:#fff;line-height:1.35;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+
+/* Encabezado */
+.hero{text-align:center;padding:28px 20px 22px;background:#fff}
+.hero img{width:112px;height:112px;margin:0 auto 14px}
+.kicker{font:600 13px/1 var(--t);letter-spacing:.16em;text-transform:uppercase;color:var(--sec)}
+.hero h1{font:800 clamp(34px,10vw,44px)/1.02 var(--h);letter-spacing:-.02em;margin:10px 0 10px}
+.lema{display:inline-block;font:600 17px/1.2 var(--t);color:#fff;background:var(--rojo);padding:9px 16px;border-radius:999px}
+
+/* Navegación rápida */
+.nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+.nav ul{list-style:none;display:flex;gap:8px;overflow-x:auto;padding:10px 20px;max-width:560px;margin:0 auto;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a{display:block;white-space:nowrap;font:600 15px/1 var(--t);color:var(--esp);text-decoration:none;padding:10px 14px;border-radius:999px;background:var(--crema)}
+.nav a:active{background:var(--linea)}
+
+/* Secciones */
+section{padding:30px 0 6px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+.sec-h h2{font:800 32px/1 var(--h);letter-spacing:-.015em;position:relative;padding-left:16px}
+.sec-h h2::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:6px;border-radius:3px;background:var(--rojo)}
+.sec-h small{font:500 14px/1 var(--t);color:var(--sec)}
+
+.items{list-style:none}
+.item{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--linea)}
+.item:last-child{border-bottom:0}
+.item .info{min-width:0}
+.item .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.item .n{display:block;font:600 20px/1.2 var(--t)}
+.item .d{display:block;font:400 15px/1.35 var(--t);color:var(--sec);margin-top:2px}
+.item .p{font:800 25px/1 var(--h);color:var(--rojo);white-space:nowrap;letter-spacing:-.01em}
+.item .p.na{color:var(--sec)}
+.tag{display:inline-block;font:600 11px/1 var(--t);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:6px}
+.tag.dest{background:var(--rojo);color:#fff}
+.tag.lic{background:var(--esp);color:#fff}
+.item.destacado{background:var(--crema);border:0;border-radius:16px;padding:16px;margin:8px 0}
+.item.destacado + .item{border-top:0}
+.sabores{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sabores span{font:600 14px/1 var(--t);background:#fff;border:1.5px solid var(--rojo);color:var(--rojo);padding:8px 12px;border-radius:999px}
+.sabores b{flex-basis:100%;font:600 13px/1 var(--t);letter-spacing:.08em;text-transform:uppercase;color:var(--sec);margin-bottom:2px}
+.legal{display:flex;gap:10px;align-items:flex-start;margin:10px 0 0;padding:12px 14px;border-radius:12px;background:#fbf7f2;border:1px solid var(--linea);font:500 13px/1.4 var(--t);color:var(--sec)}
+.legal strong{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--esp);color:#fff;font:800 12px/1 var(--h)}
+
+/* Acompañantes */
+.sub{font:500 16px/1.3 var(--t);color:var(--sec);margin:0 0 14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--linea);box-shadow:0 6px 18px rgba(42,31,19,.07)}
+.card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--crema)}
+.card .c{padding:12px 14px 14px}
+.card .n{font:800 21px/1.1 var(--h)}
+.card .d{font:400 14px/1.35 var(--t);color:var(--sec);margin:4px 0 8px}
+.card .p{font:800 22px/1 var(--h);color:var(--rojo)}
+.card .p.na{color:var(--sec)}
+
+/* Café en bolsa */
+.bolsa{margin-top:30px;background:var(--esp);color:var(--crema);border-radius:24px;padding:24px 20px;display:grid;grid-template-columns:1fr 118px;gap:16px;align-items:center;overflow:hidden;position:relative}
+.bolsa::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,74,.22),transparent 70%)}
+.bolsa .k{font:600 12px/1 var(--t);letter-spacing:.16em;text-transform:uppercase;color:var(--oro)}
+.bolsa h2{font:800 30px/1.02 var(--h);color:#fff;margin:8px 0 8px;letter-spacing:-.015em}
+.bolsa p{font:500 16px/1.35 var(--t)}
+.bolsa dl{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;z-index:1}
+.bolsa dl div{background:rgba(246,239,230,.08);border:1px solid rgba(246,239,230,.14);border-radius:12px;padding:10px 12px}
+.bolsa dl div.w{grid-column:1/-1}
+.bolsa dt{color:var(--oro);font:600 11px/1 var(--t);letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.bolsa dd{color:#fff;font:600 15px/1.25 var(--t)}
+.bolsa img{justify-self:center;width:auto;max-width:118px;max-height:220px;position:relative;z-index:1;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.bolsa .pie{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid rgba(246,239,230,.18);padding-top:16px;position:relative;z-index:1}
+.bolsa .p{font:800 28px/1 var(--h);color:#fff}
+.bolsa .p.na{color:rgba(246,239,230,.6)}
+.bolsa .cta{font:600 15px/1 var(--t);background:var(--rojo);color:#fff;padding:12px 16px;border-radius:999px;white-space:nowrap}
+
+/* Pago */
+.pago{margin-top:30px;border:2px solid var(--esp);border-radius:24px;padding:22px 20px;text-align:center}
+.pago .ico{width:56px;height:56px;margin:0 auto 10px;border-radius:16px;background:var(--crema);display:grid;place-items:center}
+.pago h2{font:800 28px/1 var(--h)}
+.pago .m{font:500 15px/1.3 var(--t);color:var(--sec);margin:8px 0 6px}
+.pago .llave{font:800 clamp(24px,7.4vw,30px)/1.1 var(--h);color:var(--rojo);word-break:break-all;margin:4px 0 16px;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:999px;font:600 17px/1 var(--t);text-decoration:none;border:0;cursor:pointer;width:100%}
+.btn.copiar{background:var(--esp);color:#fff}
+.btn.copiar.ok{background:#1f6b3a}
+.pago .otros{margin-top:14px;font:500 14px/1.3 var(--t);color:var(--sec)}
+
+/* Comunidad */
+.com{margin:30px 0 0;background:var(--rojo);color:#fff;border-radius:24px;padding:26px 20px;text-align:center;position:relative;overflow:hidden}
+.com h2{font:800 28px/1.05 var(--h);letter-spacing:-.015em}
+.com p{font:500 16px/1.35 var(--t);margin:10px 0 18px;opacity:.95}
+.btn.ig{background:#fff;color:var(--rojo)}
+.btn.ig svg{flex:none}
+.com .user{display:block;margin-top:12px;font:600 15px/1 var(--t);opacity:.9}
+
+footer{text-align:center;padding:30px 20px 40px;color:var(--sec);font:400 13px/1.45 var(--t)}
+footer img{width:56px;height:56px;margin:0 auto 10px}
+footer .fl{max-width:340px;margin:8px auto 0;font-size:12px}
+
+.estado{max-width:420px;margin:30px auto;padding:22px;border-radius:18px;background:var(--crema);text-align:center;font:500 16px/1.4 var(--t)}
+.estado h2{font:800 22px/1.1 var(--h);margin-bottom:8px}
+.estado button{margin-top:14px;max-width:240px}
+.carga{padding:40px 0;text-align:center;color:var(--sec);font:500 16px var(--t)}
+@media (min-width:600px){.hero{padding-top:40px}.bolsa{grid-template-columns:1fr 150px}.bolsa img{max-width:150px;max-height:260px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <img src="img/logo.webp" alt="Logo Café Dos Castillos" width="112" height="112">
+  <p class="kicker" id="kicker">De Calarcá, Quindío</p>
+  <h1 id="titulo">Café Dos Castillos</h1>
+  <p class="lema" id="lema">Café de origen, listo en minutos</p>
+</header>
+<nav class="nav" aria-label="Secciones"><ul id="nav"></ul></nav>
+<main class="wrap" id="app"><p class="carga">Cargando la carta…</p></main>
+<footer>
+  <img src="img/logo.webp" alt="" width="56" height="56">
+  <div><strong>Café Dos Castillos</strong> · Calarcá, Quindío</div>
+  <p class="fl" id="legal-pie"></p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var app = document.getElementById("app");
+  var navEl = document.getElementById("nav");
+
+  function esc(s){return String(s == null ? "" : s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function precio(v){
+    if (v === null || v === undefined || v === "" || isNaN(Number(v))) return '<span class="p na" aria-label="Precio por confirmar">$ —</span>';
+    var n = Math.round(Number(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");
+    return '<span class="p">$' + n + '</span>';
+  }
+  function svg(name){
+    var s = {
+      pago:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#9f1014" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18.5h4"/><path d="M9.5 9.5l2 2 3.5-4"/></svg>',
+      copiar:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>',
+      ok:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>',
+      instagram:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg>'
+    };
+    return s[name] || "";
+  }
+  function setText(id, v){var e=document.getElementById(id); if (e && v) e.textContent = v;}
+
+  function pintar(d){
+    var m = d.marca || {};
+    setText("titulo", m.titulo); setText("lema", m.lema); setText("kicker", m.kicker);
+    if (m.titulo) document.title = "Carta · " + m.titulo;
+    setText("legal-pie", d.legal);
+
+    var sab = d.sabores || null, hayLicorGlobal = false, h = "", nav = [];
+
+    (d.secciones || []).forEach(function(sec){
+      var hayLicor = false;
+      nav.push([sec.id, sec.titulo]);
+      h += '<section id="' + esc(sec.id) + '"><div class="sec-h"><h2>' + esc(sec.titulo) + '</h2></div><ul class="items">';
+      (sec.productos || []).forEach(function(p){
+        var cls = "item" + (p.destacado ? " destacado" : "") + (p.licor ? " licor" : "");
+        if (p.licor) { hayLicor = true; hayLicorGlobal = true; }
+        var tags = "";
+        if (p.destacado && p.etiqueta) tags += '<span class="tag dest">' + esc(p.etiqueta) + '</span>';
+        if (p.licor) tags += '<span class="tag lic">Con licor · +18</span>';
+        h += '<li class="' + cls + '"><div class="info">' + (tags ? '<span class="tags">' + tags + '</span>' : '') +
+             '<span class="n">' + esc(p.nombre) + '</span>' + (p.desc ? '<span class="d">' + esc(p.desc) + '</span>' : '') + '</div>' + precio(p.precio);
+        if (sab && (sab.aplica_a || []).indexOf(p.id) > -1 && (sab.opciones || []).length) {
+          h += '<div class="sabores"><b>' + esc(sab.titulo || "Sabores") + '</b>' + sab.opciones.map(function(o){return '<span>' + esc(o) + '</span>';}).join("") + '</div>';
+        }
+        h += '</li>';
+      });
+      h += '</ul>';
+      if (hayLicor && d.legal) h += '<p class="legal"><strong>+18</strong><span>' + esc(d.legal) + '</span></p>';
+      h += '</section>';
+    });
+
+    var a = d.acompanantes;
+    if (a && (a.items || []).length) {
+      nav.push(["acompanar", a.titulo]);
+      h += '<section id="acompanar"><div class="sec-h"><h2>' + esc(a.titulo) + '</h2></div>';
+      if (a.subtitulo) h += '<p class="sub">' + esc(a.subtitulo) + '</p>';
+      h += '<div class="cards">';
+      a.items.forEach(function(it){
+        h += '<article class="card">' + (it.foto ? '<img src="' + esc(it.foto) + '" alt="' + esc(it.nombre) + '" loading="lazy" width="800" height="600">' : '') +
+             '<div class="c"><h3 class="n">' + esc(it.nombre) + '</h3>' + (it.desc ? '<p class="d">' + esc(it.desc) + '</p>' : '') + precio(it.precio) + '</div></article>';
+      });
+      h += '</div></section>';
+    }
+
+    var b = d.cafe_bolsa;
+    if (b) {
+      nav.push(["bolsa", "Café en bolsa"]);
+      var filas = [["Origen", b.origen], ["Variedad", b.variedad], ["Peso", b.peso], ["Notas", b.notas]].filter(function(f){return f[1];});
+      h += '<section id="bolsa" style="padding-top:0"><div class="bolsa"><div style="position:relative;z-index:1">' +
+           '<p class="k">Café de origen</p><h2>' + esc(b.titulo) + '</h2>' + (b.texto ? '<p>' + esc(b.texto) + '</p>' : '') +
+           '</div>' + (b.foto ? '<img src="' + esc(b.foto) + '" alt="Bolsa de café Dos Castillos" loading="lazy">' : '') +
+           (filas.length ? '<dl>' + filas.map(function(f){return '<div' + (f[0] === "Notas" || f[0] === "Origen" ? ' class="w"' : '') + '><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd></div>';}).join("") + '</dl>' : '') +
+           '<div class="pie">' + precio(b.precio) + (b.cta ? '<span class="cta">' + esc(b.cta) + '</span>' : '') + '</div></div></section>';
+    }
+
+    var pg = d.pago;
+    if (pg) {
+      nav.push(["pago", "Pagar"]);
+      h += '<section id="pago" style="padding-top:0"><div class="pago"><div class="ico">' + svg("pago") + '</div><h2>' + esc(pg.titulo) + '</h2>' +
+           '<p class="m">Llave ' + esc(pg.metodo) + '</p><p class="llave" id="llave">' + esc(pg.llave) + '</p>' +
+           '<button class="btn copiar" id="copiar" type="button">' + svg("copiar") + '<span>Copiar llave</span></button>' +
+           ((pg.otros || []).length ? '<p class="otros">También recibimos: ' + pg.otros.map(esc).join(" · ") + '</p>' : '') + '</div></section>';
+    }
+
+    var c = d.comunidad;
+    if (c) {
+      var ig = (c.redes || []).filter(function(r){return r.red === "instagram";})[0];
+      h += '<section id="comunidad" style="padding-top:0"><div class="com"><h2>' + esc(c.titulo) + '</h2>' + (c.texto ? '<p>' + esc(c.texto) + '</p>' : '');
+      if (ig) {
+        var u = String(ig.usuario || "").replace(/^@/, "");
+        h += '<a class="btn ig" href="https://instagram.com/' + encodeURIComponent(u) + '" target="_blank" rel="noopener">' + svg("instagram") + '<span>Síguenos en Instagram</span></a><span class="user">@' + esc(u) + '</span>';
+      }
+      h += '</div></section>';
+    }
+
+    app.innerHTML = h;
+    navEl.innerHTML = nav.map(function(n){return '<li><a href="#' + esc(n[0]) + '">' + esc(n[1]) + '</a></li>';}).join("");
+
+    var btn = document.getElementById("copiar");
+    if (btn && pg) btn.addEventListener("click", function(){ copiar(pg.llave, btn); });
+  }
+
+  function copiar(texto, btn){
+    function hecho(){
+      btn.classList.add("ok"); btn.innerHTML = svg("ok") + "<span>¡Llave copiada!</span>";
+      setTimeout(function(){ btn.classList.remove("ok"); btn.innerHTML = svg("copiar") + "<span>Copiar llave</span>"; }, 2200);
+    }
+    function respaldo(){
+      var t = document.createElement("textarea"); t.value = texto; t.setAttribute("readonly",""); t.style.position="fixed"; t.style.opacity="0";
+      document.body.appendChild(t); t.select(); try { document.execCommand("copy"); hecho(); } catch(e) { window.prompt("Copia la llave:", texto); }
+      document.body.removeChild(t);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(texto).then(hecho, respaldo); else respaldo();
+  }
+
+  function error(){
+    var local = location.protocol === "file:";
+    app.innerHTML = '<div class="estado"><h2>No pudimos cargar la carta</h2><p>' +
+      (local ? 'Abriste el archivo directamente en el equipo. La carta se carga desde <b>carta.json</b> y necesita verse desde la página web (o un servidor local).'
+             : 'Revisa tu conexión a internet e inténtalo de nuevo.') +
+      '</p><button class="btn copiar" type="button" onclick="location.reload()">Reintentar</button></div>';
+  }
+
+  fetch("carta.json", {cache: "no-cache"})
+    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(pintar)
+    .catch(error);
+})();
+</script>
+</body>
+</html>
