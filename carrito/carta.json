@@ -1,175 +1,207 @@
 {
-  "marca": {
-    "titulo": "Café Dos Castillos",
-    "lema": "Café de origen, listo en minutos",
-    "kicker": "De Calarcá, Quindío",
-    "logo": "img/logo.webp"
-  },
-  "secciones": [
+ "marca": {
+  "titulo": "Café Dos Castillos",
+  "lema": "Café de origen, listo en minutos",
+  "kicker": "De Calarcá, Quindío",
+  "logo": "img/logo.webp"
+ },
+ "secciones": [
+  {
+   "id": "calientes",
+   "titulo": "Calientes",
+   "productos": [
     {
-      "id": "calientes",
-      "titulo": "Calientes",
-      "productos": [
-        {
-          "id": "capuchino",
-          "nombre": "Capuchino",
-          "desc": "Espresso, leche y espuma",
-          "precio": 8000,
-          "licor": false,
-          "destacado": true,
-          "etiqueta": "Recomendado"
-        },
-        {
-          "id": "latte",
-          "nombre": "Latte",
-          "desc": "Suave, con más leche",
-          "precio": 6000,
-          "licor": false,
-          "destacado": false,
-          "etiqueta": ""
-        },
-        {
-          "id": "americano",
-          "nombre": "Americano",
-          "desc": "Espresso largo, con agua",
-          "precio": 7000,
-          "licor": false,
-          "destacado": false,
-          "etiqueta": ""
-        },
-        {
-          "id": "tinto",
-          "nombre": "Tinto",
-          "desc": "Negro, caliente, de siempre",
-          "precio": 4000,
-          "licor": false,
-          "destacado": false,
-          "etiqueta": ""
-        },
-        {
-          "id": "capuchino-baileys",
-          "nombre": "Capuchino con Baileys",
-          "desc": "Cremoso, con toque de licor",
-          "precio": 15000,
-          "licor": true,
-          "destacado": false,
-          "etiqueta": ""
-        }
-      ]
+     "id": "tinto",
+     "nombre": "Tinto",
+     "desc": "El de siempre, de origen",
+     "precio": 4000,
+     "licor": false,
+     "destacado": false,
+     "etiqueta": ""
     },
     {
-      "id": "frios",
-      "titulo": "Fríos",
-      "productos": [
-        {
-          "id": "granizado",
-          "nombre": "Granizado de café",
-          "desc": "Helado, tú eliges sabor",
-          "precio": 12000,
-          "licor": false,
-          "destacado": true,
-          "etiqueta": "Para el calor"
-        },
-        {
-          "id": "latte-frio",
-          "nombre": "Latte frío",
-          "desc": "Café y leche con hielo",
-          "precio": 8000,
-          "licor": false,
-          "destacado": false,
-          "etiqueta": ""
-        },
-        {
-          "id": "soda-cafe",
-          "nombre": "Soda de café",
-          "desc": "Café con burbujas heladas",
-          "precio": 9000,
-          "licor": false,
-          "destacado": false,
-          "etiqueta": ""
-        },
-        {
-          "id": "soda-envenenada",
-          "nombre": "Soda envenenada con curaçao",
-          "desc": "Soda de café con licor",
-          "precio": 10000,
-          "licor": true,
-          "destacado": false,
-          "etiqueta": ""
-        }
-      ]
+     "id": "latte",
+     "nombre": "Latte",
+     "desc": "Suave y cremoso",
+     "precio": 6000,
+     "licor": false,
+     "destacado": false,
+     "etiqueta": ""
+    },
+    {
+     "id": "americano",
+     "nombre": "Americano",
+     "desc": "Espresso largo, aroma intenso",
+     "precio": 7000,
+     "licor": false,
+     "destacado": false,
+     "etiqueta": ""
+    },
+    {
+     "id": "capuchino",
+     "nombre": "Capuchino",
+     "desc": "Espresso, leche y espuma",
+     "precio": 8000,
+     "licor": false,
+     "destacado": true,
+     "etiqueta": "La favorita"
+    },
+    {
+     "id": "capuchino-baileys",
+     "nombre": "Capuchino con Baileys",
+     "desc": "Cremoso, con un toque de licor",
+     "precio": 15000,
+     "licor": true,
+     "destacado": false,
+     "etiqueta": ""
     }
+   ]
+  },
+  {
+   "id": "frios",
+   "titulo": "Fríos",
+   "productos": [
+    {
+     "id": "granizado",
+     "nombre": "Granizado de café",
+     "desc": "Café helado, elige tu sabor",
+     "precio": 12000,
+     "licor": false,
+     "destacado": true,
+     "etiqueta": "Para el calor"
+    },
+    {
+     "id": "latte-frio",
+     "nombre": "Latte frío",
+     "desc": "Café y leche con hielo",
+     "precio": 8000,
+     "licor": false,
+     "destacado": false,
+     "etiqueta": ""
+    },
+    {
+     "id": "soda-cafe",
+     "nombre": "Soda de café",
+     "desc": "Burbujas y café bien frío",
+     "precio": 9000,
+     "licor": false,
+     "destacado": false,
+     "etiqueta": ""
+    },
+    {
+     "id": "soda-envenenada",
+     "nombre": "Soda envenenada con curaçao",
+     "desc": "Soda de café con curaçao",
+     "precio": 10000,
+     "licor": true,
+     "destacado": false,
+     "etiqueta": ""
+    }
+   ]
+  },
+  {
+   "id": "metodos",
+   "titulo": "Métodos de origen",
+   "productos": [
+    {
+     "id": "v60",
+     "nombre": "V60",
+     "desc": "Filtrado limpio y frutal",
+     "precio": null,
+     "licor": false,
+     "destacado": false,
+     "etiqueta": ""
+    },
+    {
+     "id": "prensa",
+     "nombre": "Prensa francesa",
+     "desc": "Cuerpo pleno, por inmersión",
+     "precio": null,
+     "licor": false,
+     "destacado": false,
+     "etiqueta": ""
+    }
+   ]
+  }
+ ],
+ "sabores": {
+  "aplica_a": [
+   "granizado"
   ],
-  "sabores": {
-    "aplica_a": [
-      "granizado"
-    ],
-    "titulo": "Elige tu sabor",
-    "opciones": [
-      "Frutos rojos",
-      "Arequipe",
-      "Chocolate"
-    ]
-  },
-  "acompanantes": {
-    "titulo": "Para acompañar",
-    "subtitulo": "Súmale algo a tu café",
-    "items": [
-      {
-        "id": "waffles",
-        "nombre": "Waffles",
-        "desc": "De pandebono, bien doraditos",
-        "precio": null,
-        "foto": "img/waffles.jpg"
-      },
-      {
-        "id": "tortas",
-        "nombre": "Tortas",
-        "desc": "La porción dulce del café",
-        "precio": null,
-        "foto": "img/tortas.jpg"
-      }
-    ]
-  },
-  "cafe_bolsa": {
-    "titulo": "Llévate Dos Castillos",
-    "texto": "Nuestro café de origen, para tu casa.",
-    "origen": "Calarcá, Quindío",
-    "variedad": "Castillo",
-    "peso": "454 g",
-    "notas": "Almendra · Panela · Herbal",
-    "precio": null,
-    "cta": "Pide tu bolsa aquí",
-    "foto": "img/bolsa.webp"
-  },
-  "pago": {
-    "titulo": "Paga fácil",
-    "metodo": "Bre-B",
-    "llave": "@Doscastilloscafe",
-    "otros": [
-      "Efectivo"
-    ]
-  },
-  "comunidad": {
-    "titulo": "Únete a la comunidad cafetera",
-    "texto": "Síguenos y tomemos más café juntos.",
-    "redes": [
-      {
-        "red": "instagram",
-        "usuario": "@cafedoscastillos"
-      }
-    ]
-  },
-  "qr": {
-    "texto": "Escanea y mira la carta",
-    "url": "https://sergio-lopez-am.github.io/DOSCASTILLOSCAFE/carrito/"
-  },
-  "legal": "Solo para mayores de 18 años. El exceso de alcohol es perjudicial para la salud.",
-  "pendientes": [
-    "Precio waffles",
-    "Precio tortas",
-    "Precio café en bolsa 454 g",
-    "Confirmar que se recibe efectivo",
-    "Confirmar si la bolsa se vende en grano, molido o ambos"
+  "titulo": "Elige tu sabor",
+  "opciones": [
+   "Frutos rojos",
+   "Arequipe",
+   "Chocolate"
   ]
+ },
+ "acompanantes": {
+  "titulo": "Para acompañar",
+  "subtitulo": "Súmale algo rico a tu café",
+  "items": [
+   {
+    "id": "waffles",
+    "nombre": "Waffles",
+    "desc": "De pandebono, recién hechos",
+    "precio": null,
+    "foto": "img/waffles.jpg"
+   },
+   {
+    "id": "tortas",
+    "nombre": "Tortas",
+    "desc": "La porción dulce que pide tu café",
+    "precio": null,
+    "foto": "img/tortas.jpg"
+   }
+  ]
+ },
+ "cafe_bolsa": {
+  "titulo": "¿Te gustó? Llévatelo a casa",
+  "texto": "Nuestro café de origen, el mismo de tu taza, listo para tu cocina.",
+  "origen": "Calarcá, Quindío",
+  "variedad": "Castillo",
+  "precio": 38000,
+  "cta": "Pide tu bolsa aquí",
+  "foto": "img/bolsa.webp",
+  "presentaciones": [
+   {
+    "nombre": "Libra · 454 g",
+    "precio": 38000
+   },
+   {
+    "nombre": "340 g",
+    "precio": 34000
+   }
+  ]
+ },
+ "pago": {
+  "titulo": "Paga fácil",
+  "metodo": "Bre-B",
+  "llave": "@Doscastilloscafe",
+  "otros": [
+   "Efectivo"
+  ]
+ },
+ "comunidad": {
+  "titulo": "Únete a la comunidad cafetera",
+  "texto": "Síguenos y tomemos más café juntos.",
+  "redes": [
+   {
+    "red": "instagram",
+    "usuario": "@cafedoscastillos"
+   }
+  ]
+ },
+ "qr": {
+  "texto": "Escanea y mira la carta",
+  "url": "https://sergio-lopez-am.github.io/DOSCASTILLOSCAFE/carrito/"
+ },
+ "legal": "Solo para mayores de 18 años. El exceso de alcohol es perjudicial para la salud.",
+ "pendientes": [
+  "Precio waffles",
+  "Precio tortas",
+  "Precio V60",
+  "Precio prensa francesa",
+  "Confirmar efectivo"
+ ]
 }

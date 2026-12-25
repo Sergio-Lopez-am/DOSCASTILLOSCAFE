@@ -97,6 +97,11 @@ section{padding:30px 0 6px}
 .bolsa .pie{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid rgba(246,239,230,.18);padding-top:16px;position:relative;z-index:1}
 .bolsa .p{font:800 28px/1 var(--h);color:#fff}
 .bolsa .p.na{color:rgba(246,239,230,.6)}
+.bolsa .pres{display:flex;gap:10px;flex-wrap:wrap}
+.bolsa .pres div{display:flex;flex-direction:column;gap:6px;background:rgba(246,239,230,.08);border:1px solid rgba(246,239,230,.16);border-radius:12px;padding:10px 12px}
+.bolsa .pres .w{font:600 11px/1 var(--t);letter-spacing:.1em;text-transform:uppercase;color:var(--oro)}
+.bolsa .pres .p{font-size:24px}
+.bolsa .pie{flex-wrap:wrap}
 .bolsa .cta{font:600 15px/1 var(--t);background:var(--rojo);color:#fff;padding:12px 16px;border-radius:999px;white-space:nowrap}
 
 /* Pago */
@@ -219,7 +224,7 @@ footer .fl{max-width:340px;margin:8px auto 0;font-size:12px}
            '<p class="k">Café de origen</p><h2>' + esc(b.titulo) + '</h2>' + (b.texto ? '<p>' + esc(b.texto) + '</p>' : '') +
            '</div>' + (b.foto ? '<img src="' + esc(b.foto) + '" alt="Bolsa de café Dos Castillos" loading="lazy">' : '') +
            (filas.length ? '<dl>' + filas.map(function(f){return '<div' + (f[0] === "Notas" || f[0] === "Origen" ? ' class="w"' : '') + '><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd></div>';}).join("") + '</dl>' : '') +
-           '<div class="pie">' + precio(b.precio) + (b.cta ? '<span class="cta">' + esc(b.cta) + '</span>' : '') + '</div></div></section>';
+           '<div class="pie">' + (b.presentaciones && b.presentaciones.length ? '<div class="pres">' + b.presentaciones.map(function(o){return '<div><span class="w">' + esc(o.nombre) + '</span>' + precio(o.precio) + '</div>';}).join("") + '</div>' : precio(b.precio)) + (b.cta ? '<span class="cta">' + esc(b.cta) + '</span>' : '') + '</div></div></section>';
     }
 
     var pg = d.pago;
