@@ -23,7 +23,7 @@
      "id": "latte",
      "nombre": "Latte",
      "desc": "Suave y cremoso",
-     "precio": 6000,
+     "precio": 8000,
      "licor": false,
      "destacado": false,
      "etiqueta": ""
@@ -50,7 +50,7 @@
      "id": "affogato",
      "nombre": "Affogato",
      "desc": "Espresso sobre helado de vainilla",
-     "precio": 15000,
+     "precio": 12000,
      "licor": false,
      "destacado": false,
      "etiqueta": ""
@@ -111,7 +111,7 @@
      "id": "soda-envenenada",
      "nombre": "Envenenada",
      "desc": "Soda de café con curaçao",
-     "precio": 10000,
+     "precio": 12000,
      "licor": true,
      "destacado": false,
      "etiqueta": ""
@@ -180,7 +180,7 @@
     "id": "brownie",
     "nombre": "Brownie",
     "desc": "Tibio, con helado",
-    "precio": 12000,
+    "precio": 10000,
     "foto": "img/brownie.webp",
     "maridaje": "Ideal con un tinto"
    }
