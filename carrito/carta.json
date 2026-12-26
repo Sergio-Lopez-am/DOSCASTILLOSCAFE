@@ -47,6 +47,15 @@
      "etiqueta": "Favorito"
     },
     {
+     "id": "affogato",
+     "nombre": "Affogato",
+     "desc": "Espresso sobre helado de vainilla",
+     "precio": 15000,
+     "licor": false,
+     "destacado": false,
+     "etiqueta": ""
+    },
+    {
      "id": "capuchino-baileys",
      "nombre": "Capuchino Baileys",
      "desc": "Cremoso, con un toque de licor",
@@ -66,7 +75,7 @@
      "id": "granizado",
      "nombre": "Granizado",
      "desc": "Café helado, elige tu sabor",
-     "precio": 12000,
+     "precio": 15000,
      "licor": false,
      "destacado": true,
      "etiqueta": "Favorito"
@@ -85,6 +94,15 @@
      "nombre": "Soda de café",
      "desc": "Burbujas y café bien frío",
      "precio": 9000,
+     "licor": false,
+     "destacado": false,
+     "etiqueta": ""
+    },
+    {
+     "id": "agua",
+     "nombre": "Agua en botella",
+     "desc": "Bien fría, para refrescarte",
+     "precio": 5000,
      "licor": false,
      "destacado": false,
      "etiqueta": ""
@@ -145,18 +163,26 @@
    {
     "id": "waffles",
     "nombre": "Waffles",
-    "desc": "De pandebono, recién hechos",
+    "desc": "De pandebono, al momento",
     "precio": null,
     "foto": "img/waffles.webp",
-    "maridaje": "Perfectos con un latte frío"
+    "maridaje": "Ideales con latte frío"
    },
    {
     "id": "tortas",
     "nombre": "Tortas",
-    "desc": "La porción dulce que pide tu café",
+    "desc": "La porción dulce del día",
     "precio": null,
     "foto": "img/tortas.webp",
-    "maridaje": "Perfectas con un capuchino"
+    "maridaje": "Ideales con capuchino"
+   },
+   {
+    "id": "brownie",
+    "nombre": "Brownie",
+    "desc": "Tibio, con helado",
+    "precio": 12000,
+    "foto": "img/brownie.webp",
+    "maridaje": "Ideal con un tinto"
    }
   ]
  },
